@@ -1,0 +1,17 @@
+# Rust & build output
+target/
+node_modules/
+dist/
+
+# Keys, mnemonics and env files: never commit these
+.env
+.env.*
+*.key
+*.mnemonic
+keys/
+secrets/
+
+# Proof artifacts
+proof.json
+proof_*.json
+*.proof

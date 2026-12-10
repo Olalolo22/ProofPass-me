@@ -1,0 +1,3 @@
+[submodule "proofpass-core"]
+	path = proofpass-core
+	url = https://github.com/Olalolo22/ProofPass
