@@ -1,20 +1,16 @@
 #[cfg(not(feature = "library"))]
 use cosmwasm_std::entry_point;
-use cosmwasm_std::{
-    to_json_binary, Binary, Deps, DepsMut, Env, MessageInfo, Response, StdResult,
-};
+use cosmwasm_std::{to_json_binary, Binary, Deps, DepsMut, Env, MessageInfo, Response, StdResult};
 use cw2::set_contract_version;
 
 use crate::error::ContractError;
 use crate::me_id::{query_me_id, MeId};
 use crate::msg::{
-    ConfigResponse, EligibilityResponse, ExecuteMsg, InstantiateMsg, PassResponse,
-    PolicyResponse, QueryMsg,
+    ConfigResponse, EligibilityResponse, ExecuteMsg, InstantiateMsg, PassResponse, PolicyResponse,
+    QueryMsg,
 };
 use crate::proof::{me_wallet_hash, parse_hex32, verify_sp1_groth16, PublicValues};
-use crate::state::{
-    Config, Pass, Policy, APPROVED_ISSUERS, CONFIG, NULLIFIERS, PASSES, POLICIES,
-};
+use crate::state::{Config, Pass, Policy, APPROVED_ISSUERS, CONFIG, NULLIFIERS, PASSES, POLICIES};
 
 const CONTRACT_NAME: &str = "crates.io:proofpass-pass-registry";
 const CONTRACT_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -157,11 +153,12 @@ fn issue_pass(
     }
 
     // 4. The policy must exist and be switched on.
-    let policy = POLICIES
-        .may_load(deps.storage, pv.policy_id)?
-        .ok_or(ContractError::PolicyNotFound {
-            policy_id: pv.policy_id,
-        })?;
+    let policy =
+        POLICIES
+            .may_load(deps.storage, pv.policy_id)?
+            .ok_or(ContractError::PolicyNotFound {
+                policy_id: pv.policy_id,
+            })?;
     if !policy.active {
         return Err(ContractError::PolicyInactive {
             policy_id: pv.policy_id,
@@ -253,7 +250,14 @@ fn set_revoked(
     pass.revoked = revoked;
     PASSES.save(deps.storage, (did, policy_id), &pass)?;
     Ok(Response::new()
-        .add_attribute("action", if revoked { "revoke_pass" } else { "reinstate_pass" })
+        .add_attribute(
+            "action",
+            if revoked {
+                "revoke_pass"
+            } else {
+                "reinstate_pass"
+            },
+        )
         .add_attribute("did", did)
         .add_attribute("policy_id", policy_id.to_string()))
 }
@@ -289,17 +293,17 @@ pub fn query(deps: Deps, env: Env, msg: QueryMsg) -> StdResult<Binary> {
                     validity_secs: p.validity_secs,
                 }),
         ),
-        QueryMsg::Pass { did, policy_id } => to_json_binary(
-            &PASSES
-                .may_load(deps.storage, (&did, policy_id))?
-                .map(|p| PassResponse {
+        QueryMsg::Pass { did, policy_id } => {
+            to_json_binary(&PASSES.may_load(deps.storage, (&did, policy_id))?.map(|p| {
+                PassResponse {
                     did: did.clone(),
                     policy_id,
                     issued_at: p.issued_at,
                     expires_at: p.expires_at,
                     revoked: p.revoked,
-                }),
-        ),
+                }
+            }))
+        }
         QueryMsg::IsEligible { address, policy_id } => {
             to_json_binary(&is_eligible(deps, &env, &address, policy_id)?)
         }
@@ -368,4 +372,3 @@ fn is_eligible(
         reason: None,
     })
 }
-

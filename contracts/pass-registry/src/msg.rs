@@ -37,11 +37,21 @@ pub enum ExecuteMsg {
         public_values: Binary,
     },
     /// Admin: revoke a Pass. It stays revoked until reinstated.
-    RevokePass { did: String, policy_id: u32 },
+    RevokePass {
+        did: String,
+        policy_id: u32,
+    },
     /// Admin: reinstate a revoked Pass.
-    ReinstatePass { did: String, policy_id: u32 },
-    UpdateAdmin { admin: String },
-    UpdateProgramVkey { program_vkey_hash: String },
+    ReinstatePass {
+        did: String,
+        policy_id: u32,
+    },
+    UpdateAdmin {
+        admin: String,
+    },
+    UpdateProgramVkey {
+        program_vkey_hash: String,
+    },
 }
 
 #[cw_serde]

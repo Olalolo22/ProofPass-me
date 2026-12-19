@@ -25,7 +25,11 @@ pub enum ContractError {
     MeIdInactive { did: String },
 
     #[error("ME ID {did} has KYC level {level}, need {required}")]
-    KycTooLow { did: String, level: u32, required: u32 },
+    KycTooLow {
+        did: String,
+        level: u32,
+        required: u32,
+    },
 
     #[error("could not read ME ID for {address}: {reason}")]
     MeIdQueryFailed { address: String, reason: String },

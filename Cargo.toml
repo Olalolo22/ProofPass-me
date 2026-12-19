@@ -1,5 +1,5 @@
 [workspace]
-members = ["contracts/pass-registry"]
+members = ["contracts/pass-registry", "contracts/gated-vault"]
 resolver = "2"
 
 [workspace.package]

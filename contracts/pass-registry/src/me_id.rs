@@ -4,9 +4,7 @@
 //! `/metaearth.did.Query/Did`, which takes an address and returns that
 //! address's `DidInfo` (see openmetaearth/me-hub `proto/metaearth/did`).
 
-use cosmwasm_std::{
-    to_json_vec, Binary, ContractResult, Deps, Empty, QueryRequest, SystemResult,
-};
+use cosmwasm_std::{to_json_vec, Binary, ContractResult, Deps, Empty, QueryRequest, SystemResult};
 use prost::Message;
 use serde::Deserialize;
 
@@ -135,8 +133,8 @@ struct JsonDidResponse {
 }
 
 fn decode_json(bytes: &[u8]) -> Result<Option<MeId>, String> {
-    let resp: JsonDidResponse =
-        serde_json_wasm::from_slice(bytes).map_err(|e| format!("undecodable ME ID response: {e}"))?;
+    let resp: JsonDidResponse = serde_json_wasm::from_slice(bytes)
+        .map_err(|e| format!("undecodable ME ID response: {e}"))?;
     let Some(info) = resp.info else {
         return Ok(None);
     };

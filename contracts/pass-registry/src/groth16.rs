@@ -22,9 +22,8 @@ pub const GROTH16_VK_BYTES: &[u8] = include_bytes!("sp1_groth16_vk_v6.3.1.bin");
 /// SP1 6.3.1's recursion verifying-key root, as computed by `sp1-verifier`'s
 /// `VK_ROOT_BYTES`. Pinned here; `tests::vk_root_matches_sp1` checks it.
 pub const VK_ROOT: [u8; 32] = [
-    0x00, 0x2f, 0x85, 0x0e, 0xe9, 0x98, 0x97, 0x4d, 0x6c, 0xc0, 0x0e, 0x50, 0xcd, 0x08, 0x14,
-    0xb0, 0x98, 0xc0, 0x5b, 0xfa, 0xde, 0x46, 0x6d, 0x28, 0x57, 0x32, 0x40, 0xd0, 0x57, 0xf2,
-    0x53, 0x52,
+    0x00, 0x2f, 0x85, 0x0e, 0xe9, 0x98, 0x97, 0x4d, 0x6c, 0xc0, 0x0e, 0x50, 0xcd, 0x08, 0x14, 0xb0,
+    0x98, 0xc0, 0x5b, 0xfa, 0xde, 0x46, 0x6d, 0x28, 0x57, 0x32, 0x40, 0xd0, 0x57, 0xf2, 0x53, 0x52,
 ];
 
 const VK_HASH_PREFIX_LENGTH: usize = 4;
@@ -304,7 +303,9 @@ fn blake3_hash(inputs: &[u8]) -> [u8; 32] {
 }
 
 fn decode_sp1_vkey_hash(s: &str) -> Result<[u8; 32], Groth16Error> {
-    let hex_part = s.strip_prefix("0x").ok_or(Groth16Error::InvalidProgramVkeyHash)?;
+    let hex_part = s
+        .strip_prefix("0x")
+        .ok_or(Groth16Error::InvalidProgramVkeyHash)?;
     let bytes = hex::decode(hex_part).map_err(|_| Groth16Error::InvalidProgramVkeyHash)?;
     bytes
         .try_into()
@@ -383,13 +384,9 @@ mod tests {
     fn agrees_with_sp1_verifier_on_garbage() {
         let p = proof_with_prefix(&[7u8; 256]);
         let ours = verify_sp1_groth16(&p, b"x", VKEY).is_ok();
-        let theirs = sp1_verifier::Groth16Verifier::verify(
-            &p,
-            b"x",
-            VKEY,
-            *sp1_verifier::GROTH16_VK_BYTES,
-        )
-        .is_ok();
+        let theirs =
+            sp1_verifier::Groth16Verifier::verify(&p, b"x", VKEY, *sp1_verifier::GROTH16_VK_BYTES)
+                .is_ok();
         assert_eq!(ours, theirs);
     }
 
@@ -398,7 +395,10 @@ mod tests {
     /// to run it; skipped otherwise.
     #[test]
     fn verifies_real_proof_fixture_if_present() {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/stellar_pharmacist_proof.json");
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/stellar_pharmacist_proof.json"
+        );
         let Ok(text) = std::fs::read_to_string(path) else {
             eprintln!("no real proof fixture at {path}; skipping");
             return;
@@ -408,7 +408,10 @@ mod tests {
         let vkey = v.str("program_vkey_hash");
         let pv = v.public_values_108();
 
-        assert!(verify_sp1_groth16(&raw, &pv, &vkey).is_ok(), "ours rejected a real proof");
+        assert!(
+            verify_sp1_groth16(&raw, &pv, &vkey).is_ok(),
+            "ours rejected a real proof"
+        );
         assert!(sp1_verifier::Groth16Verifier::verify(
             &raw,
             &pv,
