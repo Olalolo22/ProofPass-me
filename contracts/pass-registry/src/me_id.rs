@@ -81,8 +81,8 @@ pub fn query_me_id(deps: Deps, address: &str) -> Result<Option<MeId>, String> {
     decode_did_response(bytes.as_slice())
 }
 
-/// ME Hub may hand the response back as protobuf (current wasmd behaviour) or
-/// as JSON (older wasmd behaviour). Accept both, so we don't depend on which.
+/// ME Hub hands the response back as proto-JSON (what other ME contracts see
+/// on testnet). We also accept raw protobuf, in case a node returns that.
 pub fn decode_did_response(bytes: &[u8]) -> Result<Option<MeId>, String> {
     if let Some(id) = decode_protobuf(bytes) {
         return Ok(id);
@@ -109,22 +109,18 @@ fn decode_protobuf(bytes: &[u8]) -> Option<Option<MeId>> {
     }))
 }
 
-/// Enum fields arrive as names ("DID_STATUS_ACTIVE") or numbers in JSON.
-#[derive(Deserialize)]
-#[serde(untagged)]
-enum EnumValue {
-    Num(i64),
-    Name(String),
-}
-
+// ME Hub returns proto-JSON, where enums are written as names
+// ("DID_STATUS_ACTIVE", "KYC_LEVEL_TWO"). We read them as strings only:
+// accepting raw JSON numbers too would pull floating-point code into the
+// contract, which CosmWasm rejects.
 #[derive(Deserialize)]
 struct JsonDidInfo {
     #[serde(default)]
     did: String,
     #[serde(default)]
-    status: Option<EnumValue>,
+    status: Option<String>,
     #[serde(default, alias = "kyc_level", rename = "kycLevel")]
-    kyc_level: Option<EnumValue>,
+    kyc_level: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -133,24 +129,17 @@ struct JsonDidResponse {
 }
 
 fn decode_json(bytes: &[u8]) -> Result<Option<MeId>, String> {
-    let resp: JsonDidResponse = serde_json_wasm::from_slice(bytes)
-        .map_err(|e| format!("undecodable ME ID response: {e}"))?;
+    let resp: JsonDidResponse =
+        serde_json_wasm::from_slice(bytes).map_err(|e| format!("undecodable ME ID response: {e}"))?;
     let Some(info) = resp.info else {
         return Ok(None);
     };
     if info.did.is_empty() {
         return Ok(None);
     }
-    let active = match info.status {
-        Some(EnumValue::Num(n)) => n == DID_STATUS_ACTIVE as i64,
-        Some(EnumValue::Name(s)) => s == "DID_STATUS_ACTIVE",
-        None => false,
-    };
-    let kyc_level = match info.kyc_level {
-        Some(EnumValue::Num(n)) => n.max(0) as u32,
-        Some(EnumValue::Name(s)) => kyc_name_to_level(&s),
-        None => 0,
-    };
+    let status = info.status.unwrap_or_default();
+    let active = matches!(status.trim(), "DID_STATUS_ACTIVE" | "1");
+    let kyc_level = kyc_name_to_level(info.kyc_level.as_deref().unwrap_or("").trim());
     Ok(Some(MeId {
         did: info.did,
         active,
@@ -160,11 +149,11 @@ fn decode_json(bytes: &[u8]) -> Result<Option<MeId>, String> {
 
 fn kyc_name_to_level(name: &str) -> u32 {
     match name {
-        "KYC_LEVEL_ONE" => 1,
-        "KYC_LEVEL_TWO" => 2,
-        "KYC_LEVEL_THREE" => 3,
-        "KYC_LEVEL_FOUR" => 4,
-        "KYC_LEVEL_FIVE" => 5,
+        "KYC_LEVEL_ONE" | "1" => 1,
+        "KYC_LEVEL_TWO" | "2" => 2,
+        "KYC_LEVEL_THREE" | "3" => 3,
+        "KYC_LEVEL_FOUR" | "4" => 4,
+        "KYC_LEVEL_FIVE" | "5" => 5,
         _ => 0,
     }
 }
@@ -200,7 +189,7 @@ mod tests {
 
     #[test]
     fn inactive_status_is_not_active() {
-        let json = br#"{"info":{"did":"did:me:abc","status":0,"kycLevel":2}}"#;
+        let json = br#"{"info":{"did":"did:me:abc","status":"DID_STATUS_INACTIVE","kycLevel":"KYC_LEVEL_TWO"}}"#;
         let id = decode_did_response(json).unwrap().unwrap();
         assert!(!id.active);
     }

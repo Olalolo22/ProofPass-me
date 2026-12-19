@@ -23,8 +23,10 @@ for entry in "${CONTRACTS[@]}"; do
   npx -y -p "$BINARYEN" wasm-opt -Oz --signext-lowering \
     "target/wasm32-unknown-unknown/release/$lib.wasm" -o "artifacts/$lib.wasm"
   # CosmWasm forbids floating point.
-  if npx -y -p "$BINARYEN" wasm-opt "artifacts/$lib.wasm" --print | grep -qE '\(f(32|64)\.'; then
-    echo "error: floating-point instructions in artifacts/$lib.wasm" >&2
+  floats=$(npx -y -p "$BINARYEN" wasm-opt "artifacts/$lib.wasm" --print | grep -nE '\(f(32|64)\.' | head -5 || true)
+  if [ -n "$floats" ]; then
+    echo "error: floating-point instructions in artifacts/$lib.wasm:" >&2
+    echo "$floats" >&2
     exit 1
   fi
   ls -l "artifacts/$lib.wasm"
