@@ -20,13 +20,18 @@ ProofPass history: first prototype at Stellar Hacks: Real-World ZK (June 2026), 
 
 ## 2. New for HARBOR
 
-*Filled in as we ship, with commit links. Planned scope:*
+Everything below was built during the hackathon, after the baseline commit.
 
-1. **Pass registry on ME Network.** A contract that stores Passes keyed by ME ID and checks each ME ID live (active, advanced verification) when a Pass is issued.
-2. **One Pass per document per ME ID.** The same signed document can't mint Passes for two people.
-3. **Live eligibility check.** One call answers "is this address eligible?". It works with an ME ID's main account or its linked MetaMask account, and fails straight away if the ME ID is suspended.
-4. **Proof checking on ME Network.** Either inside the registry contract, or on ME's EVM side and passed to the registry. Whichever we use, it will be stated here plainly, including anything we have to trust.
-5. **Demo gated vault.** A small vault that only accepts deposits from addresses with a valid Pass.
-6. **Demo app and run records.** A working app for judges, plus contract and transaction records from ME testnet.
+1. **Pass registry on ME Network.** A contract that stores each Pass against the holder's ME ID. Before issuing, it asks ME Hub directly whether the sender has an ME ID that is active and at the required verification level. [`6bdcde4`](https://github.com/Olalolo22/ProofPass-me/commit/6bdcde4), [`9731e3a`](https://github.com/Olalolo22/ProofPass-me/commit/9731e3a)
+2. **Proof checking inside the registry.** The zero-knowledge proof is checked by the registry contract itself on ME Hub, with the same checker logic the ProofPass proving program targets. Nothing else is trusted beyond that program's published key. [`fc51e64`](https://github.com/Olalolo22/ProofPass-me/commit/fc51e64), tested on a real proof in [`7afb329`](https://github.com/Olalolo22/ProofPass-me/commit/7afb329)
+3. **One Pass per document.** The same signed document can't be used for a second Pass, by anyone.
+4. **Proofs tied to the sender.** A proof only works for the ME address it was made for, so a copied proof is useless.
+5. **Live eligibility check.** One call answers "is this address eligible right now?". It re-checks the ME ID every time, so a suspended ME ID fails straight away. Passes expire and can be revoked. For now it works with the ME Hub (`me1…`) address; linked MetaMask accounts are not covered yet.
+6. **Demo gated fund.** Only accepts deposits from addresses holding a valid Pass; withdrawals always work. [`708ac4f`](https://github.com/Olalolo22/ProofPass-me/commit/708ac4f)
+7. **Prover for ME addresses.** Runs the unchanged ProofPass proving program and ties the proof to an ME address. [`a60648f`](https://github.com/Olalolo22/ProofPass-me/commit/a60648f)
+8. **Build, deploy and use.** Repeatable contract builds checked with ME's own tooling, plus a script to deploy and use the contracts on ME testnet. [`f82c028`](https://github.com/Olalolo22/ProofPass-me/commit/f82c028), [`92646f9`](https://github.com/Olalolo22/ProofPass-me/commit/92646f9), [`7df60a6`](https://github.com/Olalolo22/ProofPass-me/commit/7df60a6)
+9. **Demo app.** A phone-friendly page: your ME ID, your Pass, the gated fund, and the one call apps make. [`f310f92`](https://github.com/Olalolo22/ProofPass-me/commit/f310f92), [`0422322`](https://github.com/Olalolo22/ProofPass-me/commit/0422322), [`841cf7c`](https://github.com/Olalolo22/ProofPass-me/commit/841cf7c), [`6942204`](https://github.com/Olalolo22/ProofPass-me/commit/6942204)
+
+Testnet contract addresses and transaction links go in `run-records/` once deployed.
 
 Any change we make to `proofpass-core/` during the hackathon will be listed here separately, as a new commit in the ProofPass repo.
