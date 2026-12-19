@@ -1,0 +1,32 @@
+[package]
+name = "proofpass-me-prover"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Makes ProofPass proofs bound to an ME Network address"
+
+# Standalone workspace: keeps the SP1 SDK out of the contract builds.
+[workspace]
+
+[dependencies]
+# The unchanged ProofPass proving library, via the pinned submodule.
+proofpass-core = { path = "../proofpass-core/sp1-zk-accredited-investor/core" }
+sp1-sdk = { version = "=6.3.1", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hex = "0.4"
+sha2 = "0.10.9"
+base64 = "0.22"
+bech32 = "0.11"
+tokio = { version = "1", features = ["full"] }
+
+[[bin]]
+name = "prove-me"
+path = "src/main.rs"
+
+[features]
+default = []
+sp1 = ["dep:sp1-sdk"]
+native-gnark = ["sp1", "sp1-sdk/native-gnark"]
+cuda = ["sp1", "sp1-sdk/cuda"]
+network = ["sp1", "sp1-sdk/network"]

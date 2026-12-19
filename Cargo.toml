@@ -1,6 +1,8 @@
 [workspace]
 members = ["contracts/pass-registry", "contracts/gated-vault"]
 resolver = "2"
+# The prover is a separate workspace: it needs the SP1 SDK, which contracts must not pull in.
+exclude = ["prover", "proofpass-core"]
 
 [workspace.package]
 edition = "2021"
