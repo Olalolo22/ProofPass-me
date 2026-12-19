@@ -55,16 +55,14 @@ pub fn me_wallet_hash(address: &str) -> [u8; 32] {
 }
 
 /// Check an SP1 Groth16 proof against the program vkey hash and the 108
-/// public bytes.
-///
-/// Not wired up yet: this returns an error, so no Pass can be issued until
-/// real proof checking lands in the next commit.
+/// public bytes. Any failure means "invalid proof".
 pub fn verify_sp1_groth16(
-    _proof: &Binary,
-    _public_values: &[u8],
-    _program_vkey_hash: &str,
+    proof: &Binary,
+    public_values: &[u8],
+    program_vkey_hash: &str,
 ) -> Result<(), ContractError> {
-    Err(ContractError::ProofVerificationUnavailable {})
+    crate::groth16::verify_sp1_groth16(proof.as_slice(), public_values, program_vkey_hash)
+        .map_err(|_| ContractError::InvalidProof {})
 }
 
 pub fn parse_hex32(field: &str, value: &str) -> Result<[u8; 32], ContractError> {

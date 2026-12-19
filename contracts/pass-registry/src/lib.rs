@@ -7,6 +7,7 @@
 
 pub mod contract;
 pub mod error;
+pub mod groth16;
 pub mod me_id;
 pub mod msg;
 pub mod proof;

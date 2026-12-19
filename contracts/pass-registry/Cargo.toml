@@ -25,3 +25,9 @@ thiserror.workspace = true
 sha2.workspace = true
 hex.workspace = true
 prost.workspace = true
+bn.workspace = true
+blake3.workspace = true
+
+[dev-dependencies]
+# Only for tests: checks our vendored constants match SP1 6.3.1 exactly.
+sp1-verifier = "=6.3.1"

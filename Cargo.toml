@@ -20,6 +20,9 @@ thiserror = "1.0"
 sha2 = { version = "0.10", default-features = false }
 hex = { version = "0.4", default-features = false, features = ["alloc"] }
 prost = { version = "0.12", default-features = false, features = ["prost-derive"] }
+# BN254 maths used by SP1's own Groth16 verifier. Pure Rust, no randomness: wasm-safe.
+bn = { package = "substrate-bn-succinct-rs", version = "=0.6.0" }
+blake3 = { version = "1.6", default-features = false }
 
 [profile.release]
 opt-level = 3

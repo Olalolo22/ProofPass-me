@@ -56,7 +56,4 @@ pub enum ContractError {
 
     #[error("invalid zero-knowledge proof")]
     InvalidProof {},
-
-    #[error("proof verification is not available in this build")]
-    ProofVerificationUnavailable {},
 }
