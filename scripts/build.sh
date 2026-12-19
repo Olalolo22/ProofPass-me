@@ -34,7 +34,8 @@ done
 
 (cd artifacts && sha256sum *.wasm > checksums.txt)
 
-command -v cosmwasm-check >/dev/null || cargo install cosmwasm-check --version "~1.5" --locked
+# cosmwasm-check 1.5 only links with an older Rust, so install it with the same 1.81 toolchain.
+command -v cosmwasm-check >/dev/null || cargo "+$TOOLCHAIN" install cosmwasm-check --version "~1.5" --locked
 # Capabilities ME Hub's wasmd offers (wasmd 0.43 AllCapabilities).
 cosmwasm-check \
   --available-capabilities iterator,staking,stargate,cosmwasm_1_1,cosmwasm_1_2,cosmwasm_1_3,cosmwasm_1_4 \
