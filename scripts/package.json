@@ -1,0 +1,15 @@
+{
+  "name": "proofpass-me-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Deploy and use the ProofPass contracts on ME Network",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "me": "node me.mjs"
+  },
+  "dependencies": {
+    "@cosmjs/cosmwasm-stargate": "^0.38.1",
+    "@cosmjs/proto-signing": "^0.38.1",
+    "@cosmjs/stargate": "^0.38.1"
+  }
+}
