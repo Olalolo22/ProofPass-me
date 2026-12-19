@@ -1,0 +1,16 @@
+[package]
+name = "sp1-crosscheck"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Checks the registry's built-in SP1 Groth16 checker against SP1's official sp1-verifier"
+
+# Standalone: sp1-verifier needs a newer Rust than the contracts are built with.
+[workspace]
+
+[dependencies]
+pass-registry = { path = "../../contracts/pass-registry", features = ["library"] }
+sp1-verifier = "=6.3.1"
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

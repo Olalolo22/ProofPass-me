@@ -5,6 +5,7 @@ description = "Demo fund on ME Network that only accepts deposits from ME IDs ho
 edition.workspace = true
 license-file.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 
 [lib]
 crate-type = ["cdylib", "rlib"]

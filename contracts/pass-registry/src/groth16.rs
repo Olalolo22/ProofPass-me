@@ -9,7 +9,7 @@
 //! whole SP1 recursion stack (and `getrandom`) even with default features off,
 //! which does not build for a CosmWasm contract. The only thing that needed it
 //! was a fixed constant (`VK_ROOT`), which we pin below and check against the
-//! real crate in tests.
+//! real crate in `tools/sp1-crosscheck` (kept out of the contract build).
 
 use std::cmp::Ordering;
 
@@ -20,7 +20,7 @@ use sha2::{Digest, Sha256};
 pub const GROTH16_VK_BYTES: &[u8] = include_bytes!("sp1_groth16_vk_v6.3.1.bin");
 
 /// SP1 6.3.1's recursion verifying-key root, as computed by `sp1-verifier`'s
-/// `VK_ROOT_BYTES`. Pinned here; `tests::vk_root_matches_sp1` checks it.
+/// `VK_ROOT_BYTES`. Pinned here; `tools/sp1-crosscheck` checks it against the real crate.
 pub const VK_ROOT: [u8; 32] = [
     0x00, 0x2f, 0x85, 0x0e, 0xe9, 0x98, 0x97, 0x4d, 0x6c, 0xc0, 0x0e, 0x50, 0xcd, 0x08, 0x14, 0xb0,
     0x98, 0xc0, 0x5b, 0xfa, 0xde, 0x46, 0x6d, 0x28, 0x57, 0x32, 0x40, 0xd0, 0x57, 0xf2, 0x53, 0x52,
@@ -317,16 +317,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn vk_root_matches_sp1() {
-        assert_eq!(VK_ROOT, *sp1_verifier::VK_ROOT_BYTES);
-    }
-
-    #[test]
-    fn groth16_vk_matches_sp1() {
-        assert_eq!(GROTH16_VK_BYTES, *sp1_verifier::GROTH16_VK_BYTES);
-    }
-
-    #[test]
     fn verifying_key_loads() {
         let vk = load_verifying_key(GROTH16_VK_BYTES).unwrap();
         // SP1 v6 Groth16 has 5 public signals, so 6 K points.
@@ -381,19 +371,6 @@ mod tests {
     }
 
     #[test]
-    fn agrees_with_sp1_verifier_on_garbage() {
-        let p = proof_with_prefix(&[7u8; 256]);
-        let ours = verify_sp1_groth16(&p, b"x", VKEY).is_ok();
-        let theirs =
-            sp1_verifier::Groth16Verifier::verify(&p, b"x", VKEY, *sp1_verifier::GROTH16_VK_BYTES)
-                .is_ok();
-        assert_eq!(ours, theirs);
-    }
-
-    /// Real-proof check. Drop a ProofPass proof JSON (with `raw_sp1_proof_hex`,
-    /// `program_vkey_hash` and `public_inputs`) at `tests/fixtures/stellar_pharmacist_proof.json`
-    /// to run it; skipped otherwise.
-    #[test]
     fn verifies_real_proof_fixture_if_present() {
         let path = concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -412,13 +389,6 @@ mod tests {
             verify_sp1_groth16(&raw, &pv, &vkey).is_ok(),
             "ours rejected a real proof"
         );
-        assert!(sp1_verifier::Groth16Verifier::verify(
-            &raw,
-            &pv,
-            &vkey,
-            *sp1_verifier::GROTH16_VK_BYTES
-        )
-        .is_ok());
 
         // Tampering with any public byte must break it.
         let mut bad = pv.clone();

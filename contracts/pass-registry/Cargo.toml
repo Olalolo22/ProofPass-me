@@ -5,6 +5,7 @@ description = "ProofPass Pass registry on ME Network: Passes keyed by ME ID"
 edition.workspace = true
 license-file.workspace = true
 repository.workspace = true
+rust-version.workspace = true
 
 [lib]
 crate-type = ["cdylib", "rlib"]
@@ -28,6 +29,3 @@ prost.workspace = true
 bn.workspace = true
 blake3.workspace = true
 
-[dev-dependencies]
-# Only for tests: checks our vendored constants match SP1 6.3.1 exactly.
-sp1-verifier = "=6.3.1"
