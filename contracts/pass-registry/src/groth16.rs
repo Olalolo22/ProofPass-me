@@ -394,11 +394,11 @@ mod tests {
     }
 
     /// Real-proof check. Drop a ProofPass proof JSON (with `raw_sp1_proof_hex`,
-    /// `program_vkey_hash` and `public_inputs`) at `tests/fixtures/proof.json`
+    /// `program_vkey_hash` and `public_inputs`) at `tests/fixtures/stellar_pharmacist_proof.json`
     /// to run it; skipped otherwise.
     #[test]
     fn verifies_real_proof_fixture_if_present() {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/proof.json");
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/stellar_pharmacist_proof.json");
         let Ok(text) = std::fs::read_to_string(path) else {
             eprintln!("no real proof fixture at {path}; skipping");
             return;
