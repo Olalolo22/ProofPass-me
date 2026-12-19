@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ProofPass on ME</title>
+  <meta name="description" content="Prove you qualify once, on your own device. Use your Pass anywhere on ME.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>ProofPass <span class="on">on ME</span></div>
+    <div class="net" id="net"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Prove you qualify once.<br>Use it everywhere on ME.</h1>
+      <p>Your signed document stays on your device. You prove what it says, and a Pass is linked to your ME ID. Apps check the Pass in one call.</p>
+    </section>
+
+    <!-- Connect -->
+    <section class="card" id="connect">
+      <h2>Connect</h2>
+      <p class="muted">Use a wallet that holds your ME address. On a phone, open this page inside Keplr or Leap's built-in browser.</p>
+      <div class="row">
+        <button id="keplr" class="primary">Connect Keplr</button>
+        <button id="leap">Connect Leap</button>
+      </div>
+      <form id="viewf" class="row view">
+        <input id="view-addr" placeholder="or check any address: me1…" autocomplete="off" spellcheck="false">
+        <button type="submit">Check</button>
+      </form>
+      <p class="msg" id="connect-msg" role="status"></p>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card who">
+        <div>
+          <div class="label">Address</div>
+          <div class="mono" id="addr"></div>
+        </div>
+        <button id="disconnect" class="ghost">Switch</button>
+        <p class="note" id="ro" hidden>View only. Nothing here can sign.</p>
+      </section>
+
+      <!-- Step 1 -->
+      <section class="card step" id="s-meid">
+        <div class="stepno">1</div>
+        <h2>Your ME ID</h2>
+        <div id="meid"></div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="card step" id="s-pass">
+        <div class="stepno">2</div>
+        <h2>Your Pass</h2>
+        <div class="policies" id="policy-tabs" role="tablist"></div>
+        <div id="pass"></div>
+
+        <div id="get-pass" hidden>
+          <ol class="how">
+            <li><b>Prove on your own device.</b> Run the ProofPass prover with your signed PDF. The document is read locally and never uploaded.
+              <pre class="cmd" id="cmd"></pre>
+            </li>
+            <li><b>Send only the proof.</b> Pick the <span class="mono">me_proof.json</span> file it made. It contains no part of your document.</li>
+          </ol>
+          <label class="file">
+            <input type="file" id="proof-file" accept=".json,application/json">
+            <span id="proof-name">Choose me_proof.json</span>
+          </label>
+          <button id="issue" class="primary" disabled>Get my Pass</button>
+          <p class="msg" id="issue-msg" role="status"></p>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="card step" id="s-vault">
+        <div class="stepno">3</div>
+        <h2 id="vault-name">Demo fund</h2>
+        <p class="muted" id="vault-sub"></p>
+        <div class="gate" id="gate"></div>
+        <div class="stats">
+          <div><div class="label">Your deposit</div><div class="big" id="bal">–</div></div>
+          <div><div class="label">Fund total</div><div class="big" id="total">–</div></div>
+        </div>
+        <div class="row amount">
+          <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount in MEC">
+          <button id="deposit" class="primary">Deposit</button>
+          <button id="withdraw">Withdraw</button>
+        </div>
+        <p class="msg" id="vault-msg" role="status"></p>
+      </section>
+
+      <section class="card dev">
+        <h2>For apps: the one call</h2>
+        <p class="muted">Any contract or app on ME asks the registry if an address is eligible. The registry checks the ME ID live, then the Pass.</p>
+        <pre class="cmd" id="dev-call"></pre>
+        <pre class="cmd out" id="dev-out"></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div id="contracts"></div>
+    <p>ProofPass · built for HARBOR on ME Network</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
