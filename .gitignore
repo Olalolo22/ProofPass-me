@@ -16,3 +16,4 @@ proof.json
 proof_*.json
 *.proof
 artifacts/
+me_proof*.json
