@@ -12,7 +12,8 @@ Then:
     modal run prover/modal_prove.py --address me1... --dry   # quick check, no proof
 
 Defaults: the sample attestation.pdf from the repo, policy 1 (accredited investor).
-Other inputs: --pdf path/to/file.pdf --policy 2 --out me_proof.json
+Other samples: --sample pharmacist | pharmacist-video | pharmacist-stage (policy 2)
+Your own file: --pdf path/to/file.pdf --policy 1   Output name: --out me_proof.json
 The proof is written to me_proof.json on your machine.
 
 The first run also builds the prover (about 10-20 minutes); later runs reuse it.
@@ -29,6 +30,14 @@ DEPLOYED_VKEY = "0x00ab001bab34c8d8f24efa0a05d6d633db29310ef8a6888cc24123ceb5c72
 ELF_DIR = "proofpass-core/sp1-zk-accredited-investor/target/elf-compilation/riscv64im-succinct-zkvm-elf/release"
 ELF = f"{ELF_DIR}/zk-accredited-investor-program"
 SAMPLE_PDF = "proofpass-core/attestation.pdf"
+_MOCK = "proofpass-core/sp1-zk-accredited-investor/script"
+# Sample documents in the repo: name -> (path in the repo, policy)
+SAMPLES = {
+    "investor": (SAMPLE_PDF, 1),
+    "pharmacist": (f"{_MOCK}/pharmacist_license_mock.pdf", 2),
+    "pharmacist-video": (f"{_MOCK}/fixtures/pharmacist_license_mock_video.pdf", 2),
+    "pharmacist-stage": (f"{_MOCK}/fixtures/pharmacist_license_mock_stage.pdf", 2),
+}
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -64,7 +73,7 @@ def sh(cmd: str, cwd: str | None = None, env: dict | None = None) -> None:
 
 
 @app.function(cpu=32, memory=98304, timeout=3 * 60 * 60, volumes={"/cache": cache})
-def prove(pdf: bytes | None, policy: int, address: str, dry: bool) -> dict:
+def prove(pdf: bytes | None, policy: int, address: str, dry: bool, sample: str = "investor") -> dict:
     import os
 
     src = "/cache/src"
@@ -90,7 +99,7 @@ def prove(pdf: bytes | None, policy: int, address: str, dry: bool) -> dict:
     # 3. Prove
     # No PDF sent: use the sample from the repo copy on this machine
     if pdf is None:
-        pdf = pathlib.Path(f"{src}/{SAMPLE_PDF}").read_bytes()
+        pdf = pathlib.Path(f"{src}/{SAMPLES[sample][0]}").read_bytes()
     pathlib.Path("/tmp/input.pdf").write_bytes(pdf)
     cmd = (
         f"{target}/release/prove-me --pdf /tmp/input.pdf --policy-id {policy} "
@@ -109,19 +118,24 @@ def prove(pdf: bytes | None, policy: int, address: str, dry: bool) -> dict:
 def main(
     address: str,
     pdf: str = "",
-    policy: int = 1,
+    sample: str = "investor",
+    policy: int = 0,
     out: str = "me_proof.json",
     dry: bool = False,
 ):
     if not address.startswith("me1"):
         raise SystemExit("--address must be your ME Hub address (starts with me1)")
     if pdf:
+        policy = policy or 1
         data = pathlib.Path(pdf).read_bytes()
         print(f"Sending {pdf} ({len(data)} bytes) for policy {policy}, address {address}")
     else:
+        if sample not in SAMPLES:
+            raise SystemExit(f"--sample must be one of: {', '.join(SAMPLES)}")
+        policy = policy or SAMPLES[sample][1]
         data = None
-        print(f"Using the sample {SAMPLE_PDF} for policy {policy}, address {address}")
-    result = prove.remote(data, policy, address, dry)
+        print(f"Using the sample {SAMPLES[sample][0]} for policy {policy}, address {address}")
+    result = prove.remote(data, policy, address, dry, sample)
     if dry:
         print("\nDry run finished. Run again without --dry to make the proof.")
         return
