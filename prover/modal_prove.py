@@ -35,6 +35,9 @@ image = (
         "git", "curl", "ca-certificates", "build-essential", "pkg-config",
         "libssl-dev", "protobuf-compiler", "clang", "cmake",
     )
+    .env({
+        "PATH": "/root/.sp1/bin:/root/.cargo/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    })
     .run_commands(
         # Rust
         "curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal",
@@ -44,9 +47,6 @@ image = (
         "curl -sSL https://sp1up.succinct.xyz | bash",
         "/root/.sp1/bin/sp1up --version v6.3.1",
     )
-    .env({
-        "PATH": "/root/.sp1/bin:/root/.cargo/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-    })
 )
 
 cache = modal.Volume.from_name("proofpass-prover-cache", create_if_missing=True)
