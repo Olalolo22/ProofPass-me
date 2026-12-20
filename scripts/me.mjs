@@ -7,6 +7,7 @@
 // Commands:
 //   node me.mjs whoami                       your ME address and MEC balance
 //   node me.mjs deploy [--vkey 0x..]         upload + set up registry and vault, save run-records/
+//   node me.mjs set-vkey 0x..               point the registry at a rebuilt proving program (admin)
 //   node me.mjs issue <me_proof.json>        send your proof, get a Pass on your ME ID
 //   node me.mjs eligible <address> [policy]  "is this address eligible?" (default policy 1)
 //   node me.mjs can-deposit <address>        would the vault accept this address?
@@ -201,6 +202,20 @@ const commands = {
     console.log(txLink(res.transactionHash));
   },
 
+  async "set-vkey"([vkey]) {
+    if (!/^0x[0-9a-fA-F]{64}$/.test(vkey ?? "")) die("usage: node me.mjs set-vkey 0x<64 hex>");
+    const { client, address } = await signer();
+    const { registry } = contracts();
+    const res = await client.execute(address, registry.address, { update_program_vkey: { program_vkey_hash: vkey } }, "auto");
+    const r = records();
+    if (r) {
+      r.program_vkey_hash = vkey;
+      r.transactions = [...(r.transactions ?? []), { what: `update program vkey to ${vkey}`, tx: res.transactionHash, link: txLink(res.transactionHash) }];
+      writeFileSync(RECORDS, JSON.stringify(r, null, 2) + "\n");
+    }
+    console.log(`Registry now accepts proofs from program ${vkey}: ${txLink(res.transactionHash)}`);
+  },
+
   async eligible([addr, policy = "1"]) {
     if (!addr) die("usage: node me.mjs eligible <address> [policy]");
     const client = await CosmWasmClient.connect(NET.rpc);
@@ -240,7 +255,7 @@ const commands = {
 
 const [cmd, ...rest] = process.argv.slice(2);
 if (!commands[cmd]) {
-  console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 20).join("\n"));
+  console.log(readFileSync(fileURLToPath(import.meta.url), "utf8").split("\n").slice(1, 21).join("\n"));
   process.exit(cmd ? 1 : 0);
 }
 commands[cmd](rest).catch((e) => die(e.message ?? String(e)));
