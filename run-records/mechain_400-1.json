@@ -1,0 +1,77 @@
+{
+  "chain_id": "mechain_400-1",
+  "deployed_at": "2026-12-20T08:41:21.529Z",
+  "deployer": "me1llkcz5hrhzkpcn3n2wpawjcg26h5j5843qv4wt",
+  "program_vkey_hash": "0x00ab001bab34c8d8f24efa0a05d6d633db29310ef8a6888cc24123ceb5c72a66",
+  "min_kyc_level": 2,
+  "registry": {
+    "code_id": 217,
+    "address": "me13hghx9yws08vu02vxum2g5mq9xlrs4ywc5jawcrp0tejpqcepm8shk56x0"
+  },
+  "vault": {
+    "code_id": 218,
+    "address": "me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd",
+    "name": "Demo Treasury Fund (accredited investors only)",
+    "policy_id": 1
+  },
+  "policies": [
+    {
+      "id": 1,
+      "name": "Accredited investor",
+      "validity_secs": 31536000,
+      "issuers": [
+        "0x3da288f764431cb9c5898ccf3028f5f295bfb5f1ee7045a1f42c7cecdcf09600"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Licensed pharmacist (testnet mock board)",
+      "validity_secs": 31536000,
+      "issuers": [
+        "0x2bb2c46d57721e78fa8d87d74e7ce47b0a828753de6c17ae00b4b9b81491b6cc"
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "what": "upload pass_registry (code 217)",
+      "tx": "B011FA4EBDA749222F37DAEBC34870D000507510C74618C3A7D9E2AD45EE855D",
+      "link": "https://www.explorer-testnet.me/tx/B011FA4EBDA749222F37DAEBC34870D000507510C74618C3A7D9E2AD45EE855D"
+    },
+    {
+      "what": "upload gated_vault (code 218)",
+      "tx": "D7B1B4992889F3A19F9026DE092569D1BF2542021976BBA77E143224A0BB37B6",
+      "link": "https://www.explorer-testnet.me/tx/D7B1B4992889F3A19F9026DE092569D1BF2542021976BBA77E143224A0BB37B6"
+    },
+    {
+      "what": "instantiate registry me13hghx9yws08vu02vxum2g5mq9xlrs4ywc5jawcrp0tejpqcepm8shk56x0",
+      "tx": "6A51BCB6E86C794CCBCBD1B5016B14754A1D2B7D5A271CF4537FFD8DC8F733F1",
+      "link": "https://www.explorer-testnet.me/tx/6A51BCB6E86C794CCBCBD1B5016B14754A1D2B7D5A271CF4537FFD8DC8F733F1"
+    },
+    {
+      "what": "policy 1 on (Accredited investor)",
+      "tx": "6C99C8EB48ACABAEE80860D6575A7370687D5FF4304477A3DBE158C1FE0277BA",
+      "link": "https://www.explorer-testnet.me/tx/6C99C8EB48ACABAEE80860D6575A7370687D5FF4304477A3DBE158C1FE0277BA"
+    },
+    {
+      "what": "approve issuer for policy 1",
+      "tx": "7F74F2C2A19C24AB464C8848A3F72A2B6716C8822569DCB4B502C5B3BC69AF0D",
+      "link": "https://www.explorer-testnet.me/tx/7F74F2C2A19C24AB464C8848A3F72A2B6716C8822569DCB4B502C5B3BC69AF0D"
+    },
+    {
+      "what": "policy 2 on (Licensed pharmacist (testnet mock board))",
+      "tx": "94B5D9BCC6D477D2CAD2B7E746988A04B08BA38FA789518105F02D1A8A429DF1",
+      "link": "https://www.explorer-testnet.me/tx/94B5D9BCC6D477D2CAD2B7E746988A04B08BA38FA789518105F02D1A8A429DF1"
+    },
+    {
+      "what": "approve issuer for policy 2",
+      "tx": "336525DB4EEB4B8CA871FABC981FDA22B6B7307FFC5994A36FEBD843DC4E76C6",
+      "link": "https://www.explorer-testnet.me/tx/336525DB4EEB4B8CA871FABC981FDA22B6B7307FFC5994A36FEBD843DC4E76C6"
+    },
+    {
+      "what": "instantiate vault me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd",
+      "tx": "609A37BB8A544188ACAFF352E83574050D8839D17D68A19F96137B1C90A88E94",
+      "link": "https://www.explorer-testnet.me/tx/609A37BB8A544188ACAFF352E83574050D8839D17D68A19F96137B1C90A88E94"
+    }
+  ]
+}
