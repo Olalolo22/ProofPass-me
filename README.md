@@ -18,6 +18,7 @@ On ME Network, each Pass is tied to a real, verified ME ID rather than a bare wa
 
 - **Pass registry:** `me13hghx9yws08vu02vxum2g5mq9xlrs4ywc5jawcrp0tejpqcepm8shk56x0`
 - **Demo fund:** `me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd`
+- Everything we claim, with a link to check each one: [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
 - Every deploy transaction, with explorer links: [`run-records/mechain_400-1.json`](run-records/mechain_400-1.json)
 - **Demo page:** https://olalolo22.github.io/ProofPass-me/ (works without a wallet: paste any `me1…` address)
 
