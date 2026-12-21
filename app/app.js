@@ -29,7 +29,7 @@ const CFG = {
 
 async function loadConfig() {
   try {
-    const r = await fetch("./deployment.json", { cache: "no-store" });
+    const r = await fetch(new URL("./deployment.json", import.meta.url), { cache: "no-store" });
     if (r.ok) {
       const d = await r.json();
       if (d.chain_id) CFG.chainId = d.chain_id;
