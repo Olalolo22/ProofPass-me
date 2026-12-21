@@ -308,7 +308,7 @@ async function renderVault() {
 function renderFooter() {
   const rows = [];
   if (CFG.registry) rows.push(`Pass registry: ${addrLink(CFG.registry)}`);
-  if (CFG.vault) rows.push(`Demo fund: ${addrLink(CFG.vault)}`);
+  if (CFG.vault) rows.push(`Example app (members-only fund): ${addrLink(CFG.vault)}`);
   $("contracts").innerHTML = rows.map((r) => `<p>${r}</p>`).join("");
   $("net").textContent = CFG.chainName;
 }
