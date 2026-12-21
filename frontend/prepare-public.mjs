@@ -19,6 +19,7 @@ const copy = (name, from, to) => cp(fileURLToPath(new URL(name, from)),
 const demo = (await readFile(new URL('index.html', demoSource), 'utf8'))
   .replace(/(\b(?:src|href)=")\.\//g, '$1/me-demo/')
   .replaceAll('href="https://proofpass-harbor-2026.vercel.app/"', 'href="/"')
+  .replaceAll('href="https://proof-pass-me.vercel.app/docs/"', 'href="/docs/"')
   .replace('class="brand" href="/"', 'class="brand" href="/" aria-label="ProofPass home"');
 
 await Promise.all([

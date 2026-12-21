@@ -203,7 +203,7 @@ noscript a { text-decoration: underline; }
   .overview { margin-top: 20px; }
 }
 @media (max-width: 440px) {
-  .top-help { display: none; }
+  .top-help:not(.top-docs) { display: none; }
   .welcome h1 { font-size: clamp(2rem, 8vw, 2.48rem); }
   .entry-action h2 { font-size: 1.55rem; }
   .view > * { flex: 1 0 100%; }
