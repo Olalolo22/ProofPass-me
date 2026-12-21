@@ -1,0 +1,16 @@
+{
+  "name": "@proofpass/me",
+  "version": "0.1.0",
+  "description": "ProofPass on ME Network: check eligibility in one call, issue Passes, use the gated fund",
+  "type": "module",
+  "main": "index.js",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test.mjs" },
+  "dependencies": {
+    "@cosmjs/cosmwasm-stargate": "^0.38.1",
+    "@cosmjs/stargate": "^0.38.1"
+  },
+  "license": "MIT"
+}
