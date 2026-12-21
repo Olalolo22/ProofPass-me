@@ -13,6 +13,12 @@ Every claim below points to something you can open. Only things that have actual
 | An Accredited investor Pass was issued the same way, which is what unlocks the demo fund | [transaction](https://www.explorer-testnet.me/tx/EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A) (policy 1, tied to the same ME ID) |
 | Registry only accepts ME IDs at advanced verification | Registry setting: minimum level 2 |
 
+## Video
+
+| Claim | Where to check |
+|---|---|
+| The full flow, recorded | https://youtu.be/e3Ll41GGsuY |
+
 ## Proofs
 
 | Claim | Where to check |
