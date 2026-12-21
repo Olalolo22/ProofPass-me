@@ -3,109 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ProofPass on ME</title>
-  <meta name="description" content="Prove you qualify once, on your own device. Use your Pass anywhere on ME.">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>ProofPass on ME · Testnet workspace</title>
+  <meta name="description" content="Check eligibility, manage a Pass, and explore the ProofPass demo fund on ME Hub testnet.">
+  <link rel="icon" href="./assets/proofpass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true"></span>ProofPass <span class="on">on ME</span></div>
-    <div class="net" id="net"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="top">
+      <a class="brand" href="https://proofpass-harbor-2026.vercel.app/"><img src="./assets/proofpass.svg" width="28" height="28" alt="">ProofPass<span>.</span></a>
+      <div class="top-meta">
+        <a class="top-help" href="https://github.com/Olalolo22/ProofPass-me/blob/main/docs/INTEGRATION.md">Integration guide <span aria-hidden="true">↗</span></a>
+        <p class="net" id="net"></p>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>Prove you qualify once.<br>Use it everywhere on ME.</h1>
-      <p>Your signed document stays on your device. You prove what it says, and a Pass is linked to your ME ID. Apps check the Pass in one call.</p>
-    </section>
+  <main id="main" tabindex="-1">
+    <div class="entry">
+      <div class="wrap entry-layout">
+        <section class="welcome" aria-labelledby="welcome-title">
+          <p class="eyebrow">ProofPass on ME / Testnet workspace</p>
+          <h1 id="welcome-title">Prove you qualify.<br>Keep the document.</h1>
+          <p class="lede">Check an ME ID, view its Pass, and see what it unlocks in the demo fund.</p>
+          <ul class="overview" aria-label="Workspace sections">
+            <li><span>01</span>ME ID</li>
+            <li><span>02</span>Pass</li>
+            <li><span>03</span>Demo fund</li>
+          </ul>
+        </section>
 
-    <!-- Connect -->
-    <section class="card" id="connect">
-      <h2>Connect</h2>
-      <p class="muted">Use a wallet that holds your ME address. On a phone, open this page inside Keplr or Leap's built-in browser.</p>
-      <div class="row">
-        <button id="keplr" class="primary">Connect Keplr</button>
-        <button id="leap">Connect Leap</button>
+        <section class="entry-action" id="connect" aria-labelledby="connect-title">
+          <p class="eyebrow">Start here</p>
+          <h2 id="connect-title">View any ME address.</h2>
+          <p class="muted">Look up a public address without connecting a wallet.</p>
+          <form id="viewf">
+            <label class="field-label" for="view-addr">ME Hub address</label>
+            <div class="row view">
+              <input id="view-addr" placeholder="me1…" autocomplete="off" spellcheck="false" autocapitalize="off">
+              <button type="submit" class="primary">Check address</button>
+            </div>
+          </form>
+          <p class="label wallet-heading">Need to make a transaction?</p>
+          <div class="row wallets">
+            <button type="button" id="keplr">Connect Keplr</button>
+            <button type="button" id="leap">Connect Leap</button>
+          </div>
+          <p class="entry-note">On a phone, open this page in Keplr or Leap’s built-in browser.</p>
+          <p class="msg" id="connect-msg" role="status"></p>
+        </section>
       </div>
-      <form id="viewf" class="row view">
-        <input id="view-addr" placeholder="or check any address: me1…" autocomplete="off" spellcheck="false">
-        <button type="submit">Check</button>
-      </form>
-      <p class="msg" id="connect-msg" role="status"></p>
-    </section>
+    </div>
 
     <div id="app" hidden>
-      <section class="card who">
-        <div>
-          <div class="label">Address</div>
-          <div class="mono" id="addr"></div>
-        </div>
-        <button id="disconnect" class="ghost">Switch</button>
-        <p class="note" id="ro" hidden>View only. Nothing here can sign.</p>
-      </section>
-
-      <!-- Step 1 -->
-      <section class="card step" id="s-meid">
-        <div class="stepno">1</div>
-        <h2>Your ME ID</h2>
-        <div id="meid"></div>
-      </section>
-
-      <!-- Step 2 -->
-      <section class="card step" id="s-pass">
-        <div class="stepno">2</div>
-        <h2>Your Pass</h2>
-        <div class="policies" id="policy-tabs" role="tablist"></div>
-        <div id="pass"></div>
-
-        <div id="get-pass" hidden>
-          <ol class="how">
-            <li><b>Prove on your own device.</b> Run the ProofPass prover with your signed PDF. The document is read locally and never uploaded.
-              <pre class="cmd" id="cmd"></pre>
-            </li>
-            <li><b>Send only the proof.</b> Pick the <span class="mono">me_proof.json</span> file it made. It contains no part of your document.</li>
-          </ol>
-          <label class="file">
-            <input type="file" id="proof-file" accept=".json,application/json">
-            <span id="proof-name">Choose me_proof.json</span>
-          </label>
-          <button id="issue" class="primary" disabled>Get my Pass</button>
-          <p class="msg" id="issue-msg" role="status"></p>
+      <section class="account" aria-labelledby="account-title">
+        <div class="wrap account-layout">
+          <div>
+            <p class="eyebrow">ProofPass on ME / Address overview</p>
+            <h1 id="account-title" tabindex="-1">Eligibility workspace.</h1>
+          </div>
+          <div class="who">
+            <div class="account-address">
+              <span class="label">ME Hub address</span>
+              <div class="mono" id="addr"></div>
+            </div>
+            <button type="button" id="disconnect" class="ghost">Switch address <span aria-hidden="true">→</span></button>
+            <p class="note" id="ro" hidden>View only. No wallet is connected.</p>
+          </div>
         </div>
       </section>
 
-      <!-- Step 3 -->
-      <section class="card step" id="s-vault">
-        <div class="stepno">3</div>
-        <h2 id="vault-name">Demo fund</h2>
-        <p class="muted" id="vault-sub"></p>
-        <div class="gate" id="gate"></div>
-        <div class="stats">
-          <div><div class="label">Your deposit</div><div class="big" id="bal">–</div></div>
-          <div><div class="label">Fund total</div><div class="big" id="total">–</div></div>
-        </div>
-        <div class="row amount">
-          <input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Amount in MEC">
-          <button id="deposit" class="primary">Deposit</button>
-          <button id="withdraw">Withdraw</button>
-        </div>
-        <p class="msg" id="vault-msg" role="status"></p>
-      </section>
+      <div class="wrap workspace">
+        <div class="credential-work">
+          <section class="step" id="s-meid" aria-labelledby="meid-title">
+            <p class="stepno"><span>01</span>Identity</p>
+            <h2 id="meid-title">ME ID</h2>
+            <div id="meid"></div>
+          </section>
 
-      <section class="card dev">
-        <h2>For apps: the one call</h2>
-        <p class="muted">Any contract or app on ME asks the registry if an address is eligible. The registry checks the ME ID live, then the Pass.</p>
-        <pre class="cmd" id="dev-call"></pre>
-        <pre class="cmd out" id="dev-out"></pre>
+          <section class="step" id="s-pass" aria-labelledby="pass-title">
+            <p class="stepno"><span>02</span>Credential</p>
+            <h2 id="pass-title">Pass</h2>
+            <div class="policies" id="policy-tabs" role="group" aria-label="Pass policy"></div>
+            <div id="pass"></div>
+            <div id="get-pass" hidden>
+              <p class="muted">Make a proof on your computer, then choose <code>me_proof.json</code>. The PDF stays with you.</p>
+              <details class="how">
+                <summary>How to make a proof locally</summary>
+                <pre class="cmd" id="cmd" tabindex="0" aria-label="Prover command"></pre>
+              </details>
+              <div class="proof-actions requires-signer">
+                <label class="file">
+                  <input type="file" id="proof-file" accept=".json,application/json" disabled>
+                  <span id="proof-name">Choose me_proof.json</span>
+                </label>
+                <button type="button" id="issue" class="primary" disabled>Get my Pass</button>
+              </div>
+              <p class="note read-only-note">Connect this address with Keplr or Leap to submit a proof.</p>
+              <p class="msg" id="proof-msg" role="status"></p>
+            </div>
+            <p class="msg" id="issue-msg" role="status"></p>
+          </section>
+        </div>
+
+        <section class="step fund" id="s-vault" aria-labelledby="vault-name">
+          <p class="stepno"><span>03</span>Fund / Test assets</p>
+          <h2 id="vault-name">Demo fund</h2>
+          <p class="muted" id="vault-sub"></p>
+          <div class="gate" id="gate"></div>
+          <dl class="stats">
+            <div><dt class="label" id="deposit-label">Address deposit</dt><dd class="big" id="bal">–</dd></div>
+            <div><dt class="label">Fund total</dt><dd class="big" id="total">–</dd></div>
+          </dl>
+          <div class="requires-signer">
+            <label class="field-label" for="amount">Amount in MEC</label>
+            <div class="row amount">
+              <input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00" disabled>
+              <button type="button" id="deposit" class="primary" disabled>Deposit</button>
+              <button type="button" id="withdraw" disabled>Withdraw</button>
+            </div>
+          </div>
+          <p class="note read-only-note">Balances are shown for this address. Connect a wallet to deposit or withdraw.</p>
+          <p class="msg" id="vault-msg" role="status"></p>
+        </section>
+      </div>
+
+      <section class="developer" aria-labelledby="developer-title">
+        <div class="wrap developer-layout">
+          <div>
+            <p class="eyebrow">For apps</p>
+            <h2 id="developer-title">Ask about eligibility, not the document.</h2>
+            <p class="muted">The registry checks the ME ID and Pass for the selected policy.</p>
+            <a class="arrow-link" href="https://github.com/Olalolo22/ProofPass-me/blob/main/docs/INTEGRATION.md">Read the integration guide <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="query">
+            <p class="label">Eligibility request</p>
+            <pre class="cmd" id="dev-call" tabindex="0" aria-label="Registry request"></pre>
+            <p class="label">Live result</p>
+            <pre class="cmd out" id="dev-out" aria-label="Registry result" aria-live="polite"></pre>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
-  <footer>
-    <div id="contracts"></div>
-    <p>ProofPass · built for HARBOR on ME Network</p>
+  <footer class="footer">
+    <div class="wrap footer-layout">
+      <div>
+        <p class="footer-brand">ProofPass.</p>
+        <p>Built for HARBOR 2026 on ME Network.</p>
+      </div>
+      <div id="contracts"></div>
+    </div>
   </footer>
 
+  <noscript><p class="wrap note">JavaScript is required to check an address or connect a wallet. <a href="https://proofpass-harbor-2026.vercel.app/">Read about ProofPass</a>.</p></noscript>
   <script type="module" src="./app.js"></script>
 </body>
 </html>
