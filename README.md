@@ -1,27 +1,41 @@
 # ProofPass on ME Network
 
-**Prove you're eligible once, from a signed document that never leaves your device, and tie that proof to your verified ME ID.**
+**ME ID says who you are. ProofPass says what you qualify for.**
 
-This repo brings ProofPass to ME Network for the MetaEarth Hackathon 2026: HARBOR (AI & Trust Infrastructure track).
+Today, to prove you qualify for something, you hand your documents to every app that asks. With ProofPass you prove it once, on your own computer, from a signed document. You get a reusable **Pass** tied to your verified ME ID. The document never leaves you. Any ME app checks the Pass with one call and gets yes or no.
 
-ProofPass already turns a digitally signed real-world document, such as an accountant's letter confirming someone is an accredited investor, into a reusable on-chain "Pass". Apps and investment vaults can check that Pass in one call without ever seeing the document.
+Built for the MetaEarth Hackathon 2026: HARBOR (AI & Trust Infrastructure track).
 
-On ME Network, each Pass is tied to a real, verified ME ID rather than a bare wallet. That gives three things a wallet alone can't:
+| | |
+|---|---|
+| **Demo video (3 min)** | https://youtu.be/e3Ll41GGsuY |
+| **Try it live** | https://proof-pass-me.vercel.app/me-demo/ (no wallet needed: paste any `me1…` address) |
+| **Proof that it works** | [`docs/EVIDENCE.md`](docs/EVIDENCE.md), every claim next to a link you can open |
+| **For app builders** | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) and [`sdk/`](sdk/) |
+| **What is new for HARBOR** | [`PRIOR_WORK.md`](PRIOR_WORK.md) |
 
-1. **One person, one Pass.** The same signed document can't be used to create Passes for two different ME IDs.
-2. **Checked against a verified human.** A Pass can only be issued to an active ME ID at the advanced verification level.
-3. **Instant shut-off.** If an ME ID is suspended, every Pass tied to it stops working right away, everywhere.
+## What a Pass gives ME apps
+
+1. **One person, one Pass.** The same signed document can't create Passes for two different ME IDs.
+2. **Tied to a verified human.** A Pass is only issued to an active ME ID at advanced verification.
+3. **Instant shut-off.** If an ME ID is suspended, every Pass tied to it stops working everywhere.
+4. **One call for every app.** The app asks "is this ME ID eligible for this policy?" and gets yes or no. A fund, a pharmacy or a job board all use the same check.
+
+The demo fund on the site is only an example app, to show the whole loop end to end: locked without a Pass, open with one.
+
+## What works today, and what doesn't
+
+- **Works, on ME testnet:** two real Passes issued from the site with a Keplr wallet, the ME ID check, the fund following the Pass, the SDK, and proofs made from real signed documents.
+- **Proving runs on the user's own computer, or a rented one.** It takes about 9 to 13 minutes on a strong machine.
+- **Not built yet:** proving on phones, private cloud proving (TEE), mainnet. These are on the roadmap below, not in the demo.
+- **ME Pass Mini App:** applied on December 20, 2026, pending review.
 
 ## Status (December 21, 2026)
-
-**Demo video (about 3 minutes):** https://youtu.be/e3Ll41GGsuY
 
 **Live on ME testnet** (`mechain_400-1`):
 
 - **Pass registry:** `me13hghx9yws08vu02vxum2g5mq9xlrs4ywc5jawcrp0tejpqcepm8shk56x0`
 - **Demo fund:** `me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd`
-- **Website:** https://proof-pass-me.vercel.app/ (landing page) and https://proof-pass-me.vercel.app/me-demo/ (the ME demo)
-- Everything we claim, with a link to check each one: [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
 - Every deploy transaction, with explorer links: [`run-records/mechain_400-1.json`](run-records/mechain_400-1.json)
 
 **Two real Passes issued from the demo site with a Keplr wallet**, both tied to the same verified ME ID:
