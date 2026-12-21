@@ -55,9 +55,8 @@
 <a href="/docs/faq/">FAQ</a>
 </nav>
 <main class="main" id="content">
-<p class="crumb">Reference</p><h1>Gate contract API</h1>
+<p class="crumb">Reference</p><h1>Registry API</h1>
 <div class="prose">
-<h1>Registry API</h1>
 <p class="lead">The messages the Pass registry and the demo fund accept. Source: <a href="https://github.com/Olalolo22/ProofPass-me/tree/main/contracts" target="_blank" rel="noopener">contracts/</a>.</p>
 <h2 id="registry-queries">Registry queries (no wallet)<a class="a" href="#registry-queries" aria-label="Link to this section">#</a></h2>
 <div class="tbl"><table><tr><th>Query</th><th>Returns</th></tr><tr><td><code>is_eligible { address, policy_id }</code></td><td>The one call apps make. <code>{ eligible, did, expires_at, reason }</code>. Re-checks the ME ID every time.</td></tr><tr><td><code>pass { did, policy_id }</code></td><td>The Pass for an ME ID, or null: issued, expiry, revoked.</td></tr><tr><td><code>policy { policy_id }</code></td><td>Whether a policy is on, and how long its Passes last.</td></tr><tr><td><code>config {}</code></td><td>Admin, program key and the verification level required.</td></tr><tr><td><code>is_issuer_approved { policy_id, issuer_hash }</code></td><td>Whether a signer is approved for a policy.</td></tr><tr><td><code>is_nullifier_used { nullifier }</code></td><td>Whether a document has already given a Pass.</td></tr></table></div>
