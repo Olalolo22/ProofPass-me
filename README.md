@@ -20,7 +20,7 @@ On ME Network, each Pass is tied to a real, verified ME ID rather than a bare wa
 - **Demo fund:** `me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd`
 - Everything we claim, with a link to check each one: [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
 - Every deploy transaction, with explorer links: [`run-records/mechain_400-1.json`](run-records/mechain_400-1.json)
-- **Demo page:** https://olalolo22.github.io/ProofPass-me/ (works without a wallet: paste any `me1…` address)
+- **Website:** [HARBOR landing](https://proofpass-harbor-2026.vercel.app/) and [ME demo](https://proofpass-harbor-2026.vercel.app/me-demo/) (look up any `me1…` address without a wallet). The [standalone GitHub Pages demo](https://olalolo22.github.io/ProofPass-me/) also remains available.
 
 What we have checked against the real chain:
 
@@ -50,7 +50,8 @@ The proof needs about 40 GB of memory or more, so most laptops can't make one ye
 
 - **`proofpass-core/`**: the existing ProofPass project, pulled in at a fixed version instead of copied. It reads the signed document and creates the proof.
 - **`contracts/`**: the ME Network contracts (Pass registry keyed by ME ID, plus a demo gated vault).
-- **`app/`**: the demo app judges can try.
+- **`app/`**: the shared demo source for GitHub Pages and the `/me-demo/` route.
+- **`frontend/`**: the HARBOR landing and Vercel build. See the [frontend deployment guide](frontend/README.md).
 - **`prover/`**: makes a proof for an ME address, on your own machine or a rented one.
 - **`scripts/`**: deploy and use the contracts from the command line.
 - **`sdk/`**: a small JavaScript client apps can use: the eligibility check, Pass status, and wallet actions.
