@@ -35,7 +35,8 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <a href={`${base}#how`}>How it works</a>
         <a href={`${base}#vision`}>{home ? 'Use cases' : 'Markets'}</a>
         <a href={`${base}#trust`}>Trust model</a>
-        {home ? <a href="#research">Research</a> : <a href="/docs/">Docs</a>}
+        {home && <a href="#research">Research</a>}
+        <a href="/docs/">Docs</a>
         {home ? <a className="button button-small home-wide-demo" href={meDemoUrl}>{meDemoLabel}</a> :
           <a className="button button-small" href="/app">Launch app <span aria-hidden="true">↗</span></a>}
       </div>
