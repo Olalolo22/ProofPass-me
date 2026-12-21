@@ -13,7 +13,7 @@ Built for the MetaEarth Hackathon 2026: HARBOR (AI & Trust Infrastructure track)
 
 | | |
 |---|---|
-| **Demo video (3 min)** | https://youtu.be/e3Ll41GGsuY |
+| **Demo video (3:39, English narration)** | https://youtu.be/e3Ll41GGsuY |
 | **Try it live** | https://proof-pass-me.vercel.app/me-demo/ (no wallet needed: paste any `me1…` address) |
 | **Proof that it works** | [`docs/EVIDENCE.md`](docs/EVIDENCE.md), every claim next to a link you can open |
 | **For app builders** | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) and [`sdk/`](sdk/) |
@@ -174,3 +174,5 @@ AI coding assistants wrote much of the code and the documents, under our directi
 ## Team
 
 Team Frag: Victory Jason Etumonu (Jay, team captain) and Muhammed Suleiman.
+
+Captain's ME ID: `2611291148892` (wallet `me1kxhcsfjv97mst3s0wtnheuryeeftfgjkjrtnrs`), as registered for HARBOR.
