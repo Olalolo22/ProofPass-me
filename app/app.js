@@ -414,6 +414,7 @@ $("keplr").onclick = () => connectWallet("keplr");
 $("leap").onclick = () => connectWallet("leap");
 $("viewf").onsubmit = (ev) => {
   ev.preventDefault();
+  if (!reader) return;
   const a = $("view-addr").value.trim();
   if (!isAddr(a)) { say("connect-msg", "That isn't an ME Hub address (they start with me1).", "err"); return; }
   show(a, true);
@@ -439,8 +440,10 @@ policy = CFG.vaultPolicy;
 renderFooter();
 try {
   reader = await CosmWasmClient.connect(CFG.rpc);
+  for (const id of ["check-address", "keplr", "leap"]) $(id).disabled = false;
+  say("connect-msg", "");
 } catch (e) {
-  say("connect-msg", `Couldn't reach ME Hub (${esc(CFG.rpc)}). Try again in a moment.`, "err");
+  say("connect-msg", `Couldn't reach ME Hub (${esc(CFG.rpc)}). Reload the page to try again.`, "err");
 }
 const fromHash = location.hash.slice(1);
 if (isAddr(fromHash) && reader) show(fromHash, true);

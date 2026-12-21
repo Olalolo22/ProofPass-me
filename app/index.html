@@ -43,16 +43,16 @@
             <label class="field-label" for="view-addr">ME Hub address</label>
             <div class="row view">
               <input id="view-addr" placeholder="me1…" autocomplete="off" spellcheck="false" autocapitalize="off">
-              <button type="submit" class="primary">Check address</button>
+              <button type="submit" class="primary" id="check-address" disabled>Check address</button>
             </div>
           </form>
           <p class="label wallet-heading">Need to make a transaction?</p>
           <div class="row wallets">
-            <button type="button" id="keplr">Connect Keplr</button>
-            <button type="button" id="leap">Connect Leap</button>
+            <button type="button" id="keplr" disabled>Connect Keplr</button>
+            <button type="button" id="leap" disabled>Connect Leap</button>
           </div>
           <p class="entry-note">On a phone, open this page in Keplr or Leap’s built-in browser.</p>
-          <p class="msg" id="connect-msg" role="status"></p>
+          <p class="msg" id="connect-msg" role="status">Connecting to ME Hub testnet…</p>
         </section>
       </div>
     </div>
