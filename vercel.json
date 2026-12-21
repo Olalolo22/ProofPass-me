@@ -1,0 +1,5 @@
+{
+  "buildCommand": "cp run-records/mechain_400-1.json app/deployment.json",
+  "outputDirectory": "app",
+  "framework": null
+}
