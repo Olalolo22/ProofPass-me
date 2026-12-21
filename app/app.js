@@ -50,6 +50,9 @@ let signer = null;   // signing client, null in view-only mode
 let me = "";         // current address
 let policy = 1;      // policy shown in step 2
 let proofFile = null;
+let issuing = false;
+let identityRequest = 0;
+let vaultRequest = 0;
 
 const isAddr = (a) => /^me1[02-9ac-hj-np-z]{38,58}$/.test(a);
 const policyName = (id) => CFG.policies.find((p) => p.id === id)?.name ?? `Policy ${id}`;
@@ -112,7 +115,8 @@ const chainInfo = () => ({
 
 async function connectWallet(name) {
   const w = name === "leap" ? window.leap : window.keplr;
-  if (!w) {
+  if (typeof w?.experimentalSuggestChain !== "function" || typeof w.enable !== "function" ||
+      (typeof w.getOfflineSignerAuto !== "function" && typeof w.getOfflineSigner !== "function")) {
     say("connect-msg", name === "leap"
       ? `No Leap found. Install it from <a href="https://www.leapwallet.io/">leapwallet.io</a>, or open this page in Leap's in-app browser.`
       : `No Keplr found. Install it from <a href="https://www.keplr.app/">keplr.app</a>, or open this page in Keplr's in-app browser.`, "err");
@@ -138,59 +142,83 @@ async function show(addr, readOnly) {
   $("app").hidden = false;
   $("addr").textContent = me;
   $("ro").hidden = !readOnly;
+  $("meid-title").textContent = readOnly ? "ME ID" : "Your ME ID";
+  $("pass-title").textContent = readOnly ? "Pass" : "Your Pass";
+  $("deposit-label").textContent = readOnly ? "Address deposit" : "Your deposit";
   document.body.dataset.readonly = readOnly ? "1" : "";
-  if (!readOnly) for (const id of ["amount", "proof-file"]) $(id).disabled = false;
+  for (const id of ["amount", "proof-file"]) $(id).disabled = readOnly;
   if (location.hash !== `#${me}`) history.replaceState(null, "", `${location.pathname}${location.search}#${me}`);
+  $("account-title").focus();
   await refresh();
 }
 
 // ---------- render ----------
 async function refresh() {
-  if (!CFG.registry) {
-    $("meid").innerHTML = `<p class="note">The contracts aren't set yet. Deploy them, then open this page with <span class="mono">?registry=me1…&amp;vault=me1…</span>.</p>`;
-    return;
-  }
   await Promise.all([renderIdentity(), renderVault()]);
-  renderDev();
-  lockdown();
 }
 
-let lastElig = null;
+function identityNextStep(reason) {
+  if (reason.includes("no ME ID")) return 'Get an ME ID on the ME testnet faucet’s “Testnet ME ID” tab, then complete Advanced Verification.';
+  if (reason.includes("KYC level")) return 'Apply for Advanced Verification on the ME testnet faucet’s “Testnet ME ID” tab.';
+  if (reason.includes("not active")) return "Check your ME ID status and restore it to active before trying again.";
+  return "Check your ME ID status and verification level, then try again.";
+}
+
 async function renderIdentity() {
+  const request = ++identityRequest;
+  const call = { is_eligible: { address: me, policy_id: policy } };
+  const policyId = call.is_eligible.policy_id;
+  renderTabs();
+  $("s-meid").classList.remove("done");
+  $("s-pass").classList.remove("done");
+  $("get-pass").hidden = true;
+  $("issue").disabled = true;
+  $("meid").innerHTML = `<p class="muted">Checking ME ID…</p>`;
+  $("pass").innerHTML = `<p class="muted">Checking Pass…</p>`;
+  $("dev-call").textContent = `registry ${CFG.registry || "(not configured)"}\nquery   ${JSON.stringify(call)}`;
+  $("dev-out").textContent = "Waiting for ME Hub…";
   let e;
   try {
-    e = await q(CFG.registry, { is_eligible: { address: me, policy_id: policy } });
+    if (!CFG.registry) throw new Error("Pass registry not configured.");
+    e = await q(CFG.registry, call);
   } catch (err) {
-    $("meid").innerHTML = `<p class="msg err">Couldn't reach ME Hub: ${esc(cleanError(err))}</p>`;
+    if (request !== identityRequest) return;
+    $("meid").innerHTML = `<span class="status warn">ME ID status unavailable</span><p class="muted identity-detail">${esc(cleanError(err))}</p>`;
+    $("pass").innerHTML = `<p class="muted">Pass status unavailable.</p>`;
+    $("dev-out").textContent = `No response: ${cleanError(err)}`;
     return;
   }
-  lastElig = e;
+  if (request !== identityRequest) return;
+  $("dev-out").textContent = JSON.stringify(e, null, 2);
   const r = e.reason ?? "";
-  const meidProblem = /no ME ID|not active|KYC level|could not read ME ID/.test(r);
+  const unavailable = r.startsWith("could not read ME ID");
+  const verified = Boolean(e.did) && !unavailable;
 
   // Step 1: the ME ID
-  if (e.did && !meidProblem) {
+  if (verified) {
     $("s-meid").classList.add("done");
     $("meid").innerHTML = `<span class="status ok">Verified ME ID</span><dl class="kv"><dt>ME ID</dt><dd class="mono">${esc(e.did)}</dd></dl>`;
   } else {
-    $("s-meid").classList.remove("done");
-    const help = /no ME ID/.test(r)
-      ? "This address has no ME ID yet. Create one in the ME Pass app and finish verification, then come back."
-      : /KYC level/.test(r) ? "This ME ID needs a higher verification level. Finish advanced verification in the ME Pass app."
-      : /not active/.test(r) ? "This ME ID isn't active right now." : r;
-    $("meid").innerHTML = `<span class="status bad">Not ready</span><p class="muted" style="margin-top:8px">${esc(help)}</p>`;
+    const next = typeof e.nextStep === "string" && e.nextStep.trim()
+      ? e.nextStep
+      : unavailable ? "Try checking this address again in a moment." : identityNextStep(r);
+    $("meid").innerHTML = `<span class="status ${unavailable ? "warn" : "bad"}">${unavailable ? "ME ID status unavailable" : "ME ID not verified"}</span>
+      ${r ? `<p class="muted identity-detail">${esc(r)}</p>` : ""}
+      <p class="muted identity-detail"><strong>Next step:</strong> ${esc(next)}</p>`;
+    $("pass").innerHTML = `<p class="muted">${unavailable ? "Pass status unavailable." : "Verify the ME ID first to check or get a Pass."}</p>`;
+    return;
   }
 
   // Step 2: the Pass
-  renderTabs();
-  $("get-pass").hidden = true;
-  if (!e.did || meidProblem) {
-    $("s-pass").classList.remove("done");
-    $("pass").innerHTML = `<p class="muted">Your Pass is linked to your ME ID, so that comes first.</p>`;
+  let p;
+  try {
+    p = await q(CFG.registry, { pass: { did: e.did, policy_id: policyId } });
+  } catch (err) {
+    if (request !== identityRequest) return;
+    $("pass").innerHTML = `<p class="msg err">Couldn't read the Pass: ${esc(cleanError(err))}</p>`;
     return;
   }
-  let p = null;
-  try { p = await q(CFG.registry, { pass: { did: e.did, policy_id: policy } }); } catch { /* treat as none */ }
+  if (request !== identityRequest) return;
   if (p) {
     const now = Date.now() / 1000;
     const state = p.revoked ? "revoked" : now >= Number(p.expires_at) ? "expired" : "active";
@@ -208,63 +236,73 @@ async function renderIdentity() {
       <p class="muted">This Pass can't be moved to another wallet. It holds no part of your document, only the fact that it checked out.</p>`;
     if (state === "expired") showGetPass();
   } else {
-    $("s-pass").classList.remove("done");
-    $("pass").innerHTML = `<p class="muted">No ${esc(policyName(policy))} Pass yet.</p>`;
+    $("pass").innerHTML = `<p class="muted">No ${esc(policyName(policyId))} Pass yet.</p>`;
     showGetPass();
   }
 }
 
 function renderTabs() {
-  $("policy-tabs").innerHTML = CFG.policies
-    .map((p) => `<button role="tab" data-p="${p.id}" aria-selected="${p.id === policy}">${esc(p.name)}</button>`)
-    .join("");
-  $("policy-tabs").querySelectorAll("button").forEach((b) => {
-    b.onclick = () => { policy = Number(b.dataset.p); renderIdentity().then(renderDev).then(lockdown); };
+  const controls = $("policy-tabs");
+  if (!controls.childElementCount) {
+    controls.innerHTML = CFG.policies
+      .map((p) => `<button type="button" data-p="${esc(p.id)}">${esc(p.name)}</button>`)
+      .join("");
+    controls.onclick = (event) => {
+      const button = event.target.closest("button[data-p]");
+      if (!button || Number(button.dataset.p) === policy) return;
+      policy = Number(button.dataset.p);
+      renderIdentity();
+    };
+  }
+  controls.querySelectorAll("button").forEach((button) => {
+    button.setAttribute("aria-pressed", Number(button.dataset.p) === policy);
   });
 }
 
 function showGetPass() {
   $("get-pass").hidden = false;
   $("cmd").textContent = `cd prover\ncargo run --release --features native-gnark -- \\\n  --pdf your-signed-letter.pdf \\\n  --policy-id ${policy} \\\n  --me-address ${me} \\\n  --out me_proof.json`;
-  $("issue").disabled = !signer || !proofFile;
+  updateIssueButton();
+}
+
+function updateIssueButton() {
+  $("issue").disabled = !signer || issuing || $("get-pass").hidden || proofFile?.pid !== policy;
 }
 
 async function renderVault() {
+  const request = ++vaultRequest;
+  $("s-vault").classList.remove("done");
+  $("deposit").disabled = true;
+  $("withdraw").disabled = true;
+  $("bal").textContent = "–";
+  $("total").textContent = "–";
   if (!CFG.vault) {
     $("vault-name").textContent = "Demo fund";
     $("gate").innerHTML = `<p class="note">No vault set.</p>`;
     return;
   }
+  $("gate").innerHTML = `<p class="muted">Checking deposits…</p>`;
   try {
     const [cfg, bal, can] = await Promise.all([
       q(CFG.vault, { config: {} }),
       q(CFG.vault, { balance: { address: me } }),
       q(CFG.vault, { can_deposit: { address: me } }),
     ]);
+    if (request !== vaultRequest) return;
     $("vault-name").textContent = cfg.name;
     $("vault-sub").textContent = `Only holders of a valid ${policyName(cfg.policy_id)} Pass can deposit. Anyone can always withdraw what they put in.`;
     $("bal").textContent = fromBase(bal.balance);
     $("total").textContent = fromBase(cfg.total_deposits);
     $("s-vault").classList.toggle("done", can.allowed);
-    $("gate").innerHTML = can.allowed
-      ? `<span class="status ok">You're eligible to deposit</span>`
-      : `<span class="status bad">Deposits locked</span><span class="muted"> · ${esc(can.reason ?? "no valid Pass")}</span>`;
+    const reason = can.reason ?? (can.allowed ? "This address meets the fund’s ME ID and Pass requirements." : "This address doesn’t meet the fund’s deposit requirements.");
+    $("gate").innerHTML = `<span class="status ${can.allowed ? "ok" : "bad"}">Deposits ${can.allowed ? "unlocked" : "locked"}</span>
+      <p class="muted">${esc(reason)}</p>`;
     $("deposit").disabled = !signer || !can.allowed;
     $("withdraw").disabled = !signer || BigInt(bal.balance) === 0n;
   } catch (err) {
+    if (request !== vaultRequest) return;
     $("gate").innerHTML = `<p class="msg err">Couldn't read the fund: ${esc(cleanError(err))}</p>`;
   }
-}
-
-async function renderDev() {
-  const call = { is_eligible: { address: me, policy_id: policy } };
-  $("dev-call").textContent = `registry ${CFG.registry}\nquery   ${JSON.stringify(call)}`;
-  $("dev-out").textContent = lastElig ? JSON.stringify(lastElig, null, 2) : "";
-}
-
-function lockdown() {
-  if (signer) return;
-  for (const id of ["issue", "deposit", "withdraw", "amount", "proof-file"]) $(id).disabled = true;
 }
 
 function renderFooter() {
@@ -294,41 +332,57 @@ async function checkProof(json) {
 }
 
 $("proof-file").onchange = async (ev) => {
+  const wallet = signer;
+  const input = ev.target;
+  const f = input.files?.[0];
+  const isCurrent = () => signer === wallet && input.files?.[0] === f;
   proofFile = null;
-  $("issue").disabled = true;
-  const f = ev.target.files?.[0];
+  updateIssueButton();
+  say("proof-msg", "");
   if (!f) return;
   $("proof-name").textContent = f.name;
   try {
     const json = JSON.parse(await f.text());
+    if (!isCurrent()) return;
     const { pid, signed } = await checkProof(json);
+    if (!isCurrent()) return;
+    proofFile = { json, pid };
+    say("proof-msg", `Proof file checked: ${esc(policyName(pid))}, document signed ${fmtDate(signed)}. Ready to send.`, "ok");
     if (pid !== policy) {
       policy = pid;
-      await renderIdentity();
-      renderDev();
+      renderIdentity();
+    } else {
+      updateIssueButton();
     }
-    proofFile = json;
-    $("issue").disabled = !signer;
-    say("issue-msg", `Proof looks right: ${esc(policyName(pid))}, document signed ${fmtDate(signed)}. Ready to send.`, "ok");
   } catch (e) {
-    say("issue-msg", esc(e.message), "err");
+    if (isCurrent()) say("proof-msg", esc(e.message), "err");
   }
 };
 
 $("issue").onclick = async () => {
-  if (!signer || !proofFile) return;
-  $("issue").disabled = true;
+  if (!signer || issuing || proofFile?.pid !== policy) return;
+  const wallet = signer;
+  issuing = true;
+  updateIssueButton();
+  $("proof-file").disabled = true;
   say("issue-msg", "Sending the proof to ME Hub. Your wallet will ask you to approve…");
   try {
-    const res = await signer.execute(me, CFG.registry, proofFile.issue_pass_msg, 1.5, "ProofPass: issue Pass");
+    const res = await wallet.execute(me, CFG.registry, proofFile.json.issue_pass_msg, 1.5, "ProofPass: issue Pass");
+    if (signer !== wallet) return;
     say("issue-msg", `Pass issued. ${txLink(res.transactionHash)}`, "ok");
     proofFile = null;
+    say("proof-msg", "");
     $("proof-name").textContent = "Choose me_proof.json";
     $("proof-file").value = "";
     await refresh();
   } catch (e) {
-    say("issue-msg", esc(cleanError(e)), "err");
-    $("issue").disabled = false;
+    if (signer === wallet) say("issue-msg", esc(cleanError(e)), "err");
+  } finally {
+    if (signer === wallet) {
+      issuing = false;
+      $("proof-file").disabled = false;
+      updateIssueButton();
+    }
   }
 };
 
@@ -336,16 +390,19 @@ async function vaultTx(kind) {
   const amount = toBase($("amount").value);
   if (!amount) { say("vault-msg", "Enter an amount in MEC, like 1 or 0.5.", "err"); return; }
   const btn = $(kind);
+  const wallet = signer;
   btn.disabled = true;
   say("vault-msg", "Waiting for your wallet…");
   try {
     const res = kind === "deposit"
-      ? await signer.execute(me, CFG.vault, { deposit: {} }, 1.5, "ProofPass demo: deposit", [{ denom: CFG.denom, amount }])
-      : await signer.execute(me, CFG.vault, { withdraw: { amount } }, 1.5, "ProofPass demo: withdraw");
+      ? await wallet.execute(me, CFG.vault, { deposit: {} }, 1.5, "ProofPass demo: deposit", [{ denom: CFG.denom, amount }])
+      : await wallet.execute(me, CFG.vault, { withdraw: { amount } }, 1.5, "ProofPass demo: withdraw");
+    if (signer !== wallet) return;
     say("vault-msg", `${kind === "deposit" ? "Deposited" : "Withdrew"} ${fromBase(amount)}. ${txLink(res.transactionHash)}`, "ok");
     $("amount").value = "";
     await renderVault();
   } catch (e) {
+    if (signer !== wallet) return;
     say("vault-msg", esc(cleanError(e)), "err");
     btn.disabled = false;
   }
@@ -357,16 +414,24 @@ $("keplr").onclick = () => connectWallet("keplr");
 $("leap").onclick = () => connectWallet("leap");
 $("viewf").onsubmit = (ev) => {
   ev.preventDefault();
+  if (!reader) return;
   const a = $("view-addr").value.trim();
   if (!isAddr(a)) { say("connect-msg", "That isn't an ME Hub address (they start with me1).", "err"); return; }
   show(a, true);
 };
 $("disconnect").onclick = () => {
-  signer = null; me = ""; proofFile = null; lastElig = null;
+  signer = null; me = ""; proofFile = null; issuing = false;
+  identityRequest++;
+  vaultRequest++;
+  $("proof-file").value = "";
+  $("proof-name").textContent = "Choose me_proof.json";
+  $("amount").value = "";
+  for (const id of ["proof-msg", "issue-msg", "vault-msg"]) say(id, "");
   history.replaceState(null, "", location.pathname + location.search);
   $("app").hidden = true;
   $("connect").hidden = false;
   say("connect-msg", "");
+  $("view-addr").focus();
 };
 
 // ---------- start ----------
@@ -375,8 +440,10 @@ policy = CFG.vaultPolicy;
 renderFooter();
 try {
   reader = await CosmWasmClient.connect(CFG.rpc);
+  for (const id of ["check-address", "keplr", "leap"]) $(id).disabled = false;
+  say("connect-msg", "");
 } catch (e) {
-  say("connect-msg", `Couldn't reach ME Hub (${esc(CFG.rpc)}). Try again in a moment.`, "err");
+  say("connect-msg", `Couldn't reach ME Hub (${esc(CFG.rpc)}). Reload the page to try again.`, "err");
 }
 const fromHash = location.hash.slice(1);
 if (isAddr(fromHash) && reader) show(fromHash, true);

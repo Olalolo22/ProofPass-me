@@ -28,7 +28,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r app/index.html app/app.js app/style.css app/vendor _site/
+          cp -r app/index.html app/app.js app/style.css app/assets app/vendor _site/
           if [ -f run-records/mechain_400-1.json ]; then
             cp run-records/mechain_400-1.json _site/deployment.json
           fi
