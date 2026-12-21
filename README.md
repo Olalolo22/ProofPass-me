@@ -20,7 +20,7 @@ On ME Network, each Pass is tied to a real, verified ME ID rather than a bare wa
 - **Demo fund:** `me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd`
 - Everything we claim, with a link to check each one: [`docs/EVIDENCE.md`](docs/EVIDENCE.md)
 - Every deploy transaction, with explorer links: [`run-records/mechain_400-1.json`](run-records/mechain_400-1.json)
-- **Website:** [HARBOR landing](https://proofpass-harbor-2026.vercel.app/) and [ME demo](https://proofpass-harbor-2026.vercel.app/me-demo/) (look up any `me1…` address without a wallet). The [standalone GitHub Pages demo](https://olalolo22.github.io/ProofPass-me/) also remains available.
+- **Website:** https://proof-pass-me.vercel.app/ (landing page) and https://proof-pass-me.vercel.app/me-demo/ (the ME demo; look up any `me1…` address without a wallet)
 
 What we have checked against the real chain:
 
