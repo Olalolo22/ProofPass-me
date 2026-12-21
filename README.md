@@ -43,7 +43,7 @@ The demo fund on the site is only an example app, to show the whole loop end to 
 | ME feature | What ProofPass does with it | Where |
 |---|---|---|
 | **ME ID** (ME Hub's identity module) | Reads the sender's ME ID live from ME Hub, through the `/metaearth.did.Query/Did` query, before issuing a Pass | [`me_id.rs`](contracts/pass-registry/src/me_id.rs) |
-| **ME ID verification level** | Only issues a Pass to an active ME ID at advanced verification (level 2). A level 1 address was refused on testnet with "KYC level 1, need 2" | [`run-records`](run-records/mechain_400-1.json) (`min_kyc_level: 2`) |
+| **ME ID verification level** | Only issues a Pass to an active ME ID at advanced verification (level 2). On testnet, a level 1 address got the answer "KYC level 1, need 2" | [`run-records`](run-records/mechain_400-1.json) (`min_kyc_level: 2`) |
 | **ME ID status** | Re-checks the ME ID on every eligibility check, so a suspended ME ID stops working everywhere straight away | `is_eligible` in [`contract.rs`](contracts/pass-registry/src/contract.rs) |
 | **One ME ID, one Pass** | Passes are stored by ME ID, not by wallet, and a document can only be used once | [`state.rs`](contracts/pass-registry/src/state.rs) |
 | **ME Hub smart contracts** (CosmWasm) | Both contracts are built for ME Hub's runtime and checked with its own tooling before deploying | [`scripts/build.sh`](scripts/build.sh) |
@@ -75,7 +75,7 @@ Everything here happened on `mechain_400-1`, and each step can be opened in the 
 | Step | What happened | Transaction |
 |---|---|---|
 | 1. Deploy | Pass registry and demo fund uploaded and set up, with two kinds of Pass switched on | 8 transactions in [`run-records`](run-records/mechain_400-1.json) |
-| 2. ME ID | The test address had real-person verification only, and the registry refused it ("KYC level 1, need 2"). After advanced verification on ME's testnet, the same address showed as verified | ME ID `2612209426325` |
+| 2. ME ID | The test address had real-person verification only, and the registry answered "KYC level 1, need 2". After advanced verification on ME's testnet, the same address showed as verified | ME ID `2612209426325` |
 | 3. Proofs | Four proofs made for that address from signed PDFs, each 9 to 13 minutes on a rented 32-core machine | Program key `0x00ab001b…2a66` |
 | 4. Pharmacist Pass | Issued from the live site, signed with Keplr | [`78BB0CEA…2556F9C7`](https://www.explorer-testnet.me/tx/78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7) |
 | 5. Accredited investor Pass | Issued the same way. This is the Pass the demo fund asks for, so the fund opened to this ME ID | [`EDEC213B…C29E22A`](https://www.explorer-testnet.me/tx/EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A) |
@@ -124,7 +124,7 @@ cd ProofPass-me
 # Website and ME demo (Node.js 22 or newer)
 cd frontend && npm ci && npm run dev    # then open http://localhost:3000/me-demo/
 
-# Contract tests (Rust)
+# Contract tests (18 Rust tests; CI also builds the deployable contracts)
 cd .. && cargo test
 
 # SDK tests (9 offline tests)
@@ -162,6 +162,14 @@ The proof needs about 40 GB of memory or more, so most laptops can't make one ye
 - **`sdk/`**: a small JavaScript client apps can use: the eligibility check, Pass status, and wallet actions.
 - **`docs/INTEGRATION.md`**: how an app talks to the contracts (the one eligibility call and the rest).
 - **`run-records/`**: contract addresses, transaction hashes and explorer links from ME testnet.
+
+## Originality
+
+ProofPass started before HARBOR, on Stellar. Only the proving program that reads the signed PDF is reused, pulled in unchanged at a fixed version. Everything ME-specific (the registry, the ME ID checks, the demo fund, the prover's ME address binding, the site, the SDK and the deploy tooling) was built during the hackathon. [`PRIOR_WORK.md`](PRIOR_WORK.md) lists each piece with its commits.
+
+The libraries it builds on were not written by us: SP1 and its proof checker, CosmWasm, CosmJS, and ME Hub itself. They are used as published.
+
+AI coding assistants wrote much of the code and the documents, under our direction, and many commits name the assistant in a `Co-Authored-By` line. We set the design, ran every deploy and Pass ourselves, and approved every push.
 
 ## Team
 
