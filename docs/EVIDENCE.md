@@ -10,6 +10,7 @@ Every claim below points to something you can open. Only things that have actual
 | Demo fund is deployed | `me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd` (code 218) |
 | Every deploy and setup step | [run-records/mechain_400-1.json](../run-records/mechain_400-1.json), each with an explorer link |
 | A real Pass was issued from the demo site, using a wallet, on 21 Dec 2026 | [transaction](https://www.explorer-testnet.me/tx/78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7) (Licensed pharmacist, policy 2, tied to a verified ME ID) |
+| An Accredited investor Pass was issued the same way, which is what unlocks the demo fund | [transaction](https://www.explorer-testnet.me/tx/EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A) (policy 1, tied to the same ME ID) |
 | Registry only accepts ME IDs at advanced verification | Registry setting: minimum level 2 |
 
 ## Proofs

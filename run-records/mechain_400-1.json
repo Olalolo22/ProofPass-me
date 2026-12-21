@@ -77,6 +77,11 @@
       "what": "issue Pass, policy 2 (Licensed pharmacist), made from the demo site with Keplr, bound to ME ID 2612209426325",
       "tx": "78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7",
       "link": "https://www.explorer-testnet.me/tx/78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7"
+    },
+    {
+      "what": "issue Pass, policy 1 (Accredited investor), made from the demo site with Keplr, bound to ME ID 2612209426325",
+      "tx": "EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A",
+      "link": "https://www.explorer-testnet.me/tx/EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A"
     }
   ]
 }
