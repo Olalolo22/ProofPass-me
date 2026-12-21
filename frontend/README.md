@@ -6,7 +6,8 @@ The landing and ME testnet demo are two pages of the same Next.js app:
 |---|---|
 | `/` | HARBOR landing |
 | `/me-demo/` | ME testnet workspace: address lookup, wallets, Pass and fund |
-| `/app`, `/app/demo`, `/markets/*`, `/docs/` | Legacy Stellar console, simulation, markets and docs |
+| `/docs/` | Docs for ProofPass on ME Network |
+| `/app`, `/app/demo`, `/markets/*` | Legacy Stellar console, simulation and markets |
 
 The ME workspace comes from the repository's [`app/`](../app/). The build copies
 it to `public/me-demo/` and uses [`run-records/mechain_400-1.json`](../run-records/mechain_400-1.json)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network and contracts · ProofPass Docs</title>
-<meta name="description" content="Stellar Testnet details and every deployed ProofPass contract address.">
+<meta name="description" content="ME Hub testnet details, contract addresses and every ProofPass transaction.">
 <link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/reference/network/">
 <meta name="theme-color" content="#F3F1EA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProofPass">
 <meta property="og:title" content="Network and contracts · ProofPass Docs">
-<meta property="og:description" content="Stellar Testnet details and every deployed ProofPass contract address.">
+<meta property="og:description" content="ME Hub testnet details, contract addresses and every ProofPass transaction.">
 <meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/reference/network/">
 <meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,11 +31,11 @@
 <button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
 <a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
-<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass-me" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>ME testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/me-demo/">Open the ME demo</a></div>
 </div></header>
 <div class="shell">
 <nav class="side" id="side" aria-label="Documentation">
-<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a class="mob-only" href="/me-demo/">Open the ME demo</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass-me" target="_blank" rel="noopener">GitHub</a>
 <a href="/docs/">Overview</a>
 <h4>Learn</h4>
 <a href="/docs/what-is-proofpass/">What is ProofPass</a>
@@ -45,63 +45,34 @@
 <h4>Use</h4>
 <a href="/docs/using-proofpass/">Get a Pass</a>
 <h4>Build</h4>
-<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/gate-your-contract/">Check a Pass in your app</a>
 <a href="/docs/build/proof-format/">Proof format</a>
 <a href="/docs/build/generate-a-proof/">Generate a proof</a>
 <h4>Reference</h4>
 <a href="/docs/reference/network/" aria-current="page">Network and contracts</a>
-<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/contract/">Registry API</a>
 <a href="/docs/reference/security/">Security and limits</a>
 <a href="/docs/faq/">FAQ</a>
 </nav>
 <main class="main" id="content">
 <p class="crumb">Reference</p><h1>Network and contracts</h1>
 <div class="prose">
-<p class="lead">Everything you need to connect to the ProofPass contracts on Stellar Testnet.</p>
-<div class="callout warn"><p><strong>Testnet only.</strong> These contracts hold test assets with no real value. The Pharmacist policy uses a mock issuer.</p></div>
-
+<h1>Network and contracts</h1>
+<p class="lead">Everything runs on ME Hub testnet. The source of truth is <a href="https://github.com/Olalolo22/ProofPass-me/blob/main/run-records/mechain_400-1.json" target="_blank" rel="noopener">run-records/mechain_400-1.json</a>.</p>
 <h2 id="network">Network<a class="a" href="#network" aria-label="Link to this section">#</a></h2>
-<div class="tbl"><div class="tbl"><table>
-<tr><th>Network</th><td>Stellar Testnet</td></tr>
-<tr><th>Passphrase</th><td><code>Test SDF Network ; September 2015</code></td></tr>
-<tr><th>Soroban RPC</th><td><code>https://soroban-testnet.stellar.org</code></td></tr>
-<tr><th>Explorer</th><td><a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener">stellar.expert/explorer/testnet</a></td></tr>
-</table></div></div>
-
+<div class="tbl"><table><tr><th>Chain ID</th><td><code>mechain_400-1</code></td></tr><tr><th>RPC</th><td><code>https://beta-hub-26657.explorer-testnet.me</code></td></tr><tr><th>REST</th><td><code>https://beta-hub-1317.explorer-testnet.me</code></td></tr><tr><th>Explorer</th><td><a href="https://www.explorer-testnet.me" target="_blank" rel="noopener">explorer-testnet.me</a></td></tr><tr><th>Coin</th><td><code>umec</code>, 8 decimals (1 MEC = 100,000,000 umec)</td></tr><tr><th>Gas price</th><td><code>0.1umec</code></td></tr><tr><th>Address prefix</th><td><code>me</code>, coin type 118</td></tr></table></div>
 <h2 id="contracts">Contracts<a class="a" href="#contracts" aria-label="Link to this section">#</a></h2>
-<div class="tbl"><div class="tbl"><table>
-<tr><th>Contract</th><th>Policy</th><th>Address</th></tr>
-<tr><td>ZkInvestorGate (v2)</td><td>1 and 2</td><td><a href="https://stellar.expert/explorer/testnet/contract/CA5ZMY3HBFWMI2ZB6LNZ5OOIRPXU3ZUV62ASXVGUZXG2RQKEVVWGFRT4" target="_blank" rel="noopener"><code>CA5ZMY3HBFWMI2ZB6LNZ5OOIRPXU3ZUV62ASXVGUZXG2RQKEVVWGFRT4</code></a></td></tr>
-<tr><td>Market 1: sTBILL Treasury Vault</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CAKBYHAVLR2BHNTVQQZ72JNLWACDYW2NHJCWM7URSZHD6CZTQMTR5NB3" target="_blank" rel="noopener"><code>CAKBYHAVLR2BHNTVQQZ72JNLWACDYW2NHJCWM7URSZHD6CZTQMTR5NB3</code></a></td></tr>
-<tr><td>Market 2: Cross-Border Yield Vault</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CA4OXV2G7XGVVHYY4SM74K77HYUUD7PPFCLGNT6CYCF7JHBKSBVJN7J4" target="_blank" rel="noopener"><code>CA4OXV2G7XGVVHYY4SM74K77HYUUD7PPFCLGNT6CYCF7JHBKSBVJN7J4</code></a></td></tr>
-<tr><td>Market 3: Medical Supply Checkout</td><td>2</td><td><a href="https://stellar.expert/explorer/testnet/contract/CB3CBGOC2YFTB6JR2ICWUY6NPJW2RDUAC5GPDGMXLRLIBVVHKLZEI7XT" target="_blank" rel="noopener"><code>CB3CBGOC2YFTB6JR2ICWUY6NPJW2RDUAC5GPDGMXLRLIBVVHKLZEI7XT</code></a></td></tr>
-<tr><td>Demo USDC (Stellar asset)</td><td>1 and 2</td><td><a href="https://stellar.expert/explorer/testnet/contract/CCZ7OZ4IVSPIYEM4IBE2GF36HWZIZBLJCGLFK3WUUYUQL66EKGWEGUYQ" target="_blank" rel="noopener"><code>CCZ7OZ4IVSPIYEM4IBE2GF36HWZIZBLJCGLFK3WUUYUQL66EKGWEGUYQ</code></a></td></tr>
-<tr><td>sTBILL (Stellar asset)</td><td>1</td><td><a href="https://stellar.expert/explorer/testnet/contract/CD3PGJJAGUGWNTYXCLCSI6GKOE6B77WXQVFAGUU4GDIVIU2THHNODGLW" target="_blank" rel="noopener"><code>CD3PGJJAGUGWNTYXCLCSI6GKOE6B77WXQVFAGUU4GDIVIU2THHNODGLW</code></a></td></tr>
-</table></div></div>
-<p>These are the addresses the app uses, as set in <code>frontend/proofpass-api.js</code>.</p>
-
-<h2 id="cryptography">Cryptography<a class="a" href="#cryptography" aria-label="Link to this section">#</a></h2>
-<div class="tbl"><div class="tbl"><table>
-<tr><th>Proof system</th><td>SP1 version 6, Groth16 on BN254</td></tr>
-<tr><th>Program key</th><td><code>0x00ab001bab34c8d8f24efa0a05d6d633db29310ef8a6888cc24123ceb5c72a66</code></td></tr>
-<tr><th>Trusted root, policy 1</th><td>DigiCert Trusted Root G4</td></tr>
-<tr><th>Trusted roots, policy 2</th><td>DigiCert Trusted Root G4 and the Testnet mock Pharmacy Board root</td></tr>
-</table></div></div>
-
-<h2 id="issuer-fingerprints-approved-on-the-gate">Issuer fingerprints (approved on the gate)<a class="a" href="#issuer-fingerprints-approved-on-the-gate" aria-label="Link to this section">#</a></h2>
-<div class="tbl"><div class="tbl"><table>
-<tr><th>Policy</th><th>Issuer</th><th>Fingerprint</th></tr>
-<tr><td>1</td><td>DocuSign (Testnet stand-in)</td><td><code>3da288f764431cb9c5898ccf3028f5f295bfb5f1ee7045a1f42c7cecdcf09600</code></td></tr>
-<tr><td>2</td><td>Testnet mock Pharmacy Board</td><td><code>2bb2c46d57721e78fa8d87d74e7ce47b0a828753de6c17ae00b4b9b81491b6cc</code></td></tr>
-</table></div></div>
-
-<h2 id="earlier-deployment">Earlier deployment<a class="a" href="#earlier-deployment" aria-label="Link to this section">#</a></h2>
-<p>The first, single-policy version of the gate is at <a href="https://stellar.expert/explorer/testnet/contract/CB5MZKQG4KKAJS4HZTJNJE3FNAPHCVUR3QSN6QZMTPMMRRIKRW3FCYP7" target="_blank" rel="noopener"><code>CB5MZKQG4KKAJS4HZTJNJE3FNAPHCVUR3QSN6QZMTPMMRRIKRW3FCYP7</code></a>. It was the first to verify an SP1 Groth16 proof on Stellar Testnet. The app now uses the v2 gate above.</p>
-
+<div class="tbl"><table><tr><th>Contract</th><th>Code ID</th><th>Address</th></tr><tr><td>Pass registry</td><td>217</td><td><code>me13hghx9yws08vu02vxum2g5mq9xlrs4ywc5jawcrp0tejpqcepm8shk56x0</code></td></tr><tr><td>Demo fund (Accredited investor only)</td><td>218</td><td><code>me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd</code></td></tr></table></div>
+<p>Registry settings: minimum ME ID verification level 2 (advanced), program key <code>0x00ab001b…2a66</code>.</p>
+<h2 id="policies">Policies<a class="a" href="#policies" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><tr><th>ID</th><th>Name</th><th>Lasts</th><th>Approved signer</th></tr><tr><td>1</td><td>Accredited investor</td><td>365 days</td><td><code>3da288f7…cdcf09600</code></td></tr><tr><td>2</td><td>Licensed pharmacist (testnet mock)</td><td>365 days</td><td><code>2bb2c46d…81491b6cc</code></td></tr></table></div>
+<h2 id="transactions">Every transaction<a class="a" href="#transactions" aria-label="Link to this section">#</a></h2>
+<div class="tbl"><table><tr><th>What</th><th>Transaction</th></tr><tr><td>Upload Pass registry (code 217)</td><td><a href="https://www.explorer-testnet.me/tx/B011FA4EBDA749222F37DAEBC34870D000507510C74618C3A7D9E2AD45EE855D" target="_blank" rel="noopener"><code>B011FA4E…45EE855D</code></a></td></tr><tr><td>Upload demo fund (code 218)</td><td><a href="https://www.explorer-testnet.me/tx/D7B1B4992889F3A19F9026DE092569D1BF2542021976BBA77E143224A0BB37B6" target="_blank" rel="noopener"><code>D7B1B499…A0BB37B6</code></a></td></tr><tr><td>Set up the registry</td><td><a href="https://www.explorer-testnet.me/tx/6A51BCB6E86C794CCBCBD1B5016B14754A1D2B7D5A271CF4537FFD8DC8F733F1" target="_blank" rel="noopener"><code>6A51BCB6…C8F733F1</code></a></td></tr><tr><td>Policy 1 on (Accredited investor)</td><td><a href="https://www.explorer-testnet.me/tx/6C99C8EB48ACABAEE80860D6575A7370687D5FF4304477A3DBE158C1FE0277BA" target="_blank" rel="noopener"><code>6C99C8EB…FE0277BA</code></a></td></tr><tr><td>Approve signer for policy 1</td><td><a href="https://www.explorer-testnet.me/tx/7F74F2C2A19C24AB464C8848A3F72A2B6716C8822569DCB4B502C5B3BC69AF0D" target="_blank" rel="noopener"><code>7F74F2C2…BC69AF0D</code></a></td></tr><tr><td>Policy 2 on (Licensed pharmacist)</td><td><a href="https://www.explorer-testnet.me/tx/94B5D9BCC6D477D2CAD2B7E746988A04B08BA38FA789518105F02D1A8A429DF1" target="_blank" rel="noopener"><code>94B5D9BC…8A429DF1</code></a></td></tr><tr><td>Approve signer for policy 2</td><td><a href="https://www.explorer-testnet.me/tx/336525DB4EEB4B8CA871FABC981FDA22B6B7307FFC5994A36FEBD843DC4E76C6" target="_blank" rel="noopener"><code>336525DB…DC4E76C6</code></a></td></tr><tr><td>Set up the demo fund</td><td><a href="https://www.explorer-testnet.me/tx/609A37BB8A544188ACAFF352E83574050D8839D17D68A19F96137B1C90A88E94" target="_blank" rel="noopener"><code>609A37BB…90A88E94</code></a></td></tr><tr><td>Pharmacist Pass issued from the site</td><td><a href="https://www.explorer-testnet.me/tx/78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7" target="_blank" rel="noopener"><code>78BB0CEA…2556F9C7</code></a></td></tr><tr><td>Accredited investor Pass issued from the site</td><td><a href="https://www.explorer-testnet.me/tx/EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A" target="_blank" rel="noopener"><code>EDEC213B…8C29E22A</code></a></td></tr></table></div>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/build/generate-a-proof/"><span>Previous</span>Generate a proof</a><a class="next" href="/docs/reference/contract/"><span>Next</span>Registry API</a></nav>
 </div>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/build/generate-a-proof/"><span>Previous</span>Generate a proof</a><a class="next" href="/docs/reference/contract/"><span>Next</span>Gate contract API</a></nav><p class="edit"><a href="https://github.com/Olalolo22/ProofPass/blob/main/frontend/docs-src/reference-network.html" target="_blank" rel="noopener">Edit this page on GitHub</a></p>
+
 </main>
-<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#network">Network</a><a class="h2" href="#contracts">Contracts</a><a class="h2" href="#cryptography">Cryptography</a><a class="h2" href="#issuer-fingerprints-approved-on-the-gate">Issuer fingerprints (approved on the gate)</a><a class="h2" href="#earlier-deployment">Earlier deployment</a></aside>
+<aside class="toc" aria-label="On this page"><h4>On this page</h4><a class="h2" href="#network">Network</a><a class="h2" href="#contracts">Contracts</a><a class="h2" href="#policies">Policies</a><a class="h2" href="#transactions">Every transaction</a></aside>
 </div>
 <script src="/docs/docs.js" defer></script>
 </body>
