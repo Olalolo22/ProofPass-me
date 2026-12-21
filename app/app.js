@@ -277,7 +277,7 @@ async function renderVault() {
   $("bal").textContent = "–";
   $("total").textContent = "–";
   if (!CFG.vault) {
-    $("vault-name").textContent = "Demo fund";
+    $("vault-name").textContent = "A members-only fund";
     $("gate").innerHTML = `<p class="note">No vault set.</p>`;
     return;
   }
@@ -289,8 +289,8 @@ async function renderVault() {
       q(CFG.vault, { can_deposit: { address: me } }),
     ]);
     if (request !== vaultRequest) return;
-    $("vault-name").textContent = cfg.name;
-    $("vault-sub").textContent = `Only holders of a valid ${policyName(cfg.policy_id)} Pass can deposit. Anyone can always withdraw what they put in.`;
+    $("vault-name").textContent = "A members-only fund";
+    $("vault-sub").textContent = `An example of an ME app using ProofPass. It only lets in ME IDs that hold an ${policyName(cfg.policy_id)} Pass.`;
     $("bal").textContent = fromBase(bal.balance);
     $("total").textContent = fromBase(cfg.total_deposits);
     $("s-vault").classList.toggle("done", can.allowed);
