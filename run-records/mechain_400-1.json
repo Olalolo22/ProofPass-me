@@ -72,6 +72,11 @@
       "what": "instantiate vault me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd",
       "tx": "609A37BB8A544188ACAFF352E83574050D8839D17D68A19F96137B1C90A88E94",
       "link": "https://www.explorer-testnet.me/tx/609A37BB8A544188ACAFF352E83574050D8839D17D68A19F96137B1C90A88E94"
+    },
+    {
+      "what": "issue Pass, policy 2 (Licensed pharmacist), made from the demo site with Keplr, bound to ME ID 2612209426325",
+      "tx": "78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7",
+      "link": "https://www.explorer-testnet.me/tx/78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7"
     }
   ]
 }
