@@ -52,6 +52,7 @@ The proof needs about 40 GB of memory or more, so most laptops can't make one ye
 - **`app/`**: the demo app judges can try.
 - **`prover/`**: makes a proof for an ME address, on your own machine or a rented one.
 - **`scripts/`**: deploy and use the contracts from the command line.
+- **`sdk/`**: a small JavaScript client apps can use: the eligibility check, Pass status, and wallet actions.
 - **`docs/INTEGRATION.md`**: how an app talks to the contracts (the one eligibility call and the rest).
 - **`run-records/`**: contract addresses, transaction hashes and explorer links from ME testnet.
 
