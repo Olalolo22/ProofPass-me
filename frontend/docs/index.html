@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProofPass Docs: prove you qualify, keep the document</title>
-<meta name="description" content="Prove you qualify, keep the document. Documentation for ProofPass, a zero-knowledge compliance layer on Stellar.">
+<meta name="description" content="Prove you qualify, keep the document. Documentation for ProofPass on ME Network: reusable Passes tied to your ME ID.">
 <link rel="canonical" href="https://proof-pass-roan.vercel.app/docs/">
 <meta name="theme-color" content="#F3F1EA">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProofPass">
 <meta property="og:title" content="ProofPass Docs: prove you qualify, keep the document">
-<meta property="og:description" content="Prove you qualify, keep the document. Documentation for ProofPass, a zero-knowledge compliance layer on Stellar.">
+<meta property="og:description" content="Prove you qualify, keep the document. Documentation for ProofPass on ME Network: reusable Passes tied to your ME ID.">
 <meta property="og:url" content="https://proof-pass-roan.vercel.app/docs/">
 <meta property="og:image" content="https://proof-pass-roan.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,11 +31,11 @@
 <button class="icon-btn menu-btn" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="side"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h12M3 9h12M3 12.5h12"/></svg></button>
 <a class="brand" href="/"><img class="logo-light" src="/logo.svg" width="24" height="24" alt=""><img class="logo-dark" src="/logo-light.svg" width="24" height="24" alt=""><b>proofpass</b><i>docs</i></a>
 <div class="search"><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><kbd>/</kbd><div class="results" id="results" role="listbox"></div></div>
-<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>Testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/ProofPassApp.dc.html">Launch app</a></div>
+<div class="top-links"><a class="t" href="/">Site</a><a class="t" href="https://github.com/Olalolo22/ProofPass-me" target="_blank" rel="noopener">GitHub</a><span class="tag"><i></i>ME testnet</span><button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14.5 10.5A6 6 0 0 1 7.5 3.5a6 6 0 1 0 7 7z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.8v1.6M9 14.6v1.6M1.8 9h1.6M14.6 9h1.6M3.9 3.9l1.1 1.1M13 13l1.1 1.1M14.1 3.9L13 5M5 13l-1.1 1.1"/></svg></button>&nbsp;<a class="btn primary" href="/me-demo/">Open the ME demo</a></div>
 </div></header>
 <div class="shell home">
 <nav class="side" id="side" aria-label="Documentation">
-<a class="mob-only" href="/ProofPassApp.dc.html">Launch app</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass" target="_blank" rel="noopener">GitHub</a>
+<a class="mob-only" href="/me-demo/">Open the ME demo</a><a class="mob-only" href="/">Back to site</a><a class="mob-only" href="https://github.com/Olalolo22/ProofPass-me" target="_blank" rel="noopener">GitHub</a>
 <a href="/docs/" aria-current="page">Overview</a>
 <h4>Learn</h4>
 <a href="/docs/what-is-proofpass/">What is ProofPass</a>
@@ -45,12 +45,12 @@
 <h4>Use</h4>
 <a href="/docs/using-proofpass/">Get a Pass</a>
 <h4>Build</h4>
-<a href="/docs/build/gate-your-contract/">Gate your contract</a>
+<a href="/docs/build/gate-your-contract/">Check a Pass in your app</a>
 <a href="/docs/build/proof-format/">Proof format</a>
 <a href="/docs/build/generate-a-proof/">Generate a proof</a>
 <h4>Reference</h4>
 <a href="/docs/reference/network/">Network and contracts</a>
-<a href="/docs/reference/contract/">Gate contract API</a>
+<a href="/docs/reference/contract/">Registry API</a>
 <a href="/docs/reference/security/">Security and limits</a>
 <a href="/docs/faq/">FAQ</a>
 </nav>
@@ -58,43 +58,29 @@
 
 <div class="prose">
 <h1>Prove you qualify. Keep the document.</h1>
-<p class="lead">ProofPass lets someone show a regulated market that their signed document says what it needs to say, without handing the document over. The market sees a small proof and an expiry date. Nothing else.</p>
-<div class="cta-row"><a class="btn primary" href="/docs/using-proofpass/">Get a Pass</a><a class="btn" href="/docs/build/gate-your-contract/">Gate your contract</a></div>
-
+<p class="lead">ME ID says who you are. ProofPass says what you qualify for. You prove it once from a signed document, on your own computer, and get a Pass tied to your verified ME ID. Any ME app checks that Pass in one call. It never sees the document.</p>
+<div class="cta-row"><a class="btn primary" href="/docs/using-proofpass/">Get a Pass</a><a class="btn" href="/docs/build/gate-your-contract/">Check a Pass in your app</a></div>
+<div class="callout"><p><strong>ProofPass started on Stellar.</strong> These docs describe the ME Network version built for HARBOR. The Stellar version is prior work and lives in its own repository.</p></div>
 <h2 id="what-do-you-want-to-do">What do you want to do?<a class="a" href="#what-do-you-want-to-do" aria-label="Link to this section">#</a></h2>
 <div class="cards">
-<a class="card" href="/docs/what-is-proofpass/"><b>Learn</b><span>What ProofPass is, the two Passes, and exactly what stays private.</span></a>
-<a class="card" href="/docs/using-proofpass/"><b>Use</b><span>Generate a proof, connect your wallet and unlock a gated market.</span></a>
-<a class="card" href="/docs/build/gate-your-contract/"><b>Build</b><span>Check for a Pass inside your own Soroban contract.</span></a>
-<a class="card" href="/docs/reference/network/"><b>Reference</b><span>Contract addresses, the gate API, error codes and known limits.</span></a>
+<a class="card" href="/docs/what-is-proofpass/"><b>Learn</b><span>What ProofPass is, why ME ID matters, and exactly what stays private.</span></a>
+<a class="card" href="/docs/using-proofpass/"><b>Use</b><span>Make a proof, connect Keplr or Leap, and get a Pass for your ME ID.</span></a>
+<a class="card" href="/docs/build/gate-your-contract/"><b>Build</b><span>Ask "is this ME ID eligible?" from your app, contract or backend.</span></a>
+<a class="card" href="/docs/reference/network/"><b>Reference</b><span>Addresses on ME Hub testnet, the registry API, errors and known limits.</span></a>
 </div>
-
 <h2 id="how-one-pass-is-issued">How one Pass is issued<a class="a" href="#how-one-pass-is-issued" aria-label="Link to this section">#</a></h2>
-<ol class="steps">
-<li><div><b>You hold a signed document.</b><span>For example a CPA letter signed through DocuSign. It stays on your machine.</span></div></li>
-<li><div><b>You generate a proof locally.</b><span>A zero-knowledge program checks the signature, the certificate chain, the date and the required sentence.</span></div></li>
-<li><div><b>You submit the proof from your wallet.</b><span>The proof is about 256 bytes. The Stellar network checks it on-chain.</span></div></li>
-<li><div><b>The gate records a Pass.</b><span>For your wallet and one policy, it stores an expiry date and a revoked flag. No document, no name.</span></div></li>
-<li><div><b>Markets check the Pass live.</b><span>Every gated action asks the gate whether your wallet still holds an active Pass.</span></div></li>
-</ol>
-
+<ol class="steps"><li><div><b>You hold a signed document.</b><span>For example an accountant's letter signed through DocuSign. It stays on your computer.</span></div></li><li><div><b>You make a proof on your own computer.</b><span>A zero-knowledge program checks the signature, the certificate chain, the date and the required sentence, and ties the proof to your ME address.</span></div></li><li><div><b>You send only the proof, from your wallet.</b><span>Keplr or Leap signs one transaction to the Pass registry on ME Hub.</span></div></li><li><div><b>The registry checks your ME ID.</b><span>It asks ME Hub directly: does this address have an ME ID, is it active, and is it at advanced verification?</span></div></li><li><div><b>It records a Pass against your ME ID.</b><span>Not against your wallet. One document gives one Pass, to one ME ID.</span></div></li><li><div><b>Apps check the Pass live.</b><span>Every check re-reads your ME ID, so a suspended ME ID stops working everywhere at once.</span></div></li></ol>
 <h2 id="network-details">Network details<a class="a" href="#network-details" aria-label="Link to this section">#</a></h2>
-<div class="tbl"><div class="tbl"><table>
-<tr><th>Network</th><td>Stellar Testnet</td></tr>
-<tr><th>RPC</th><td><code>https://soroban-testnet.stellar.org</code></td></tr>
-<tr><th>Explorer</th><td><a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener">stellar.expert/explorer/testnet</a></td></tr>
-<tr><th>Gate contract</th><td><a href="https://stellar.expert/explorer/testnet/contract/CA5ZMY3HBFWMI2ZB6LNZ5OOIRPXU3ZUV62ASXVGUZXG2RQKEVVWGFRT4" target="_blank" rel="noopener"><code>CA5ZMY3HBFWMI2ZB6LNZ5OOIRPXU3ZUV62ASXVGUZXG2RQKEVVWGFRT4</code></a></td></tr>
-</table></div></div>
-<p>All markets, assets and the full list are on <a href="/docs/reference/network/">Network and contracts</a>.</p>
-
+<div class="tbl"><table><tr><th>Network</th><td>ME Hub testnet (<code>mechain_400-1</code>)</td></tr><tr><th>Pass registry</th><td><a href="https://github.com/Olalolo22/ProofPass-me/blob/main/run-records/mechain_400-1.json" target="_blank" rel="noopener"><code>me13hghx9yws08vu02vxum2g5mq9xlrs4ywc5jawcrp0tejpqcepm8shk56x0</code></a></td></tr><tr><th>Demo fund</th><td><code>me10pa0ap84rzkajdd3e3fw0rc5khenhllkvc6kzxd9c3tjzytn0hgs8fu9rd</code></td></tr><tr><th>Explorer</th><td><a href="https://www.explorer-testnet.me" target="_blank" rel="noopener">explorer-testnet.me</a></td></tr></table></div>
+<p>Every deploy transaction and both Passes issued so far are on <a href="/docs/reference/network/">Network and contracts</a>.</p>
 <h2 id="quick-start-for-developers">Quick start for developers<a class="a" href="#quick-start-for-developers" aria-label="Link to this section">#</a></h2>
-<p>Ask the gate whether a wallet holds an active Pass for a policy. This is the only call your contract needs.</p>
-<pre><code>let gate = ProofPassGateClient::new(&amp;env, &amp;gate_contract);
-if !gate.is_authorized(&amp;user, &amp;POLICY_ID) {
-    panic_with_error!(&amp;env, MyError::NoPass);
-}</code></pre>
+<p>Ask the registry whether an address is eligible for a policy. This is the only call most apps need, and it needs no wallet.</p>
+<pre><code>const r = await client.queryContractSmart(REGISTRY, {
+  is_eligible: { address: "me1…", policy_id: 1 }
+});
+// { eligible: true, did: "2612…", expires_at: 1797…, reason: null }</code></pre>
 <p><a href="/docs/build/gate-your-contract/">Read the full guide</a>.</p>
-
+<nav class="pager" aria-label="Pages"><a class="next" href="/docs/what-is-proofpass/"><span>Next</span>What is ProofPass</a></nav>
 </div>
 
 </main>
