@@ -1,5 +1,10 @@
 # ProofPass on ME Network
 
+[![track](https://img.shields.io/badge/HARBOR-AI%20%26%20Trust%20Infrastructure-1f3a5f)](#for-the-judges)
+[![contracts](https://github.com/Olalolo22/ProofPass-me/actions/workflows/contracts.yml/badge.svg)](https://github.com/Olalolo22/ProofPass-me/actions/workflows/contracts.yml)
+[![live](https://img.shields.io/badge/live-ME%20Hub%20testnet-1f7a4d)](docs/EVIDENCE.md)
+[![passes](https://img.shields.io/badge/Passes%20issued%20on%20chain-2-1f7a4d)](#one-full-loop-on-me-testnet)
+
 **ME ID says who you are. ProofPass says what you qualify for.**
 
 Today, to prove you qualify for something, you hand your documents to every app that asks. With ProofPass you prove it once, on your own computer, from a signed document. You get a reusable **Pass** tied to your verified ME ID. The document never leaves you. Any ME app checks the Pass with one call and gets yes or no.
@@ -22,6 +27,58 @@ Built for the MetaEarth Hackathon 2026: HARBOR (AI & Trust Infrastructure track)
 4. **One call for every app.** The app asks "is this ME ID eligible for this policy?" and gets yes or no. A fund, a pharmacy or a job board all use the same check.
 
 The demo fund on the site is only an example app, to show the whole loop end to end: locked without a Pass, open with one.
+
+## For the judges
+
+| Judged on | Where to see it |
+|---|---|
+| **Technical implementation** | Two CosmWasm contracts on ME Hub testnet: a Pass registry that checks a zero-knowledge proof on chain, and a demo fund that asks it before taking a deposit ([`contracts/`](contracts/)). Tests and the deployable build run on every push ([contracts workflow](https://github.com/Olalolo22/ProofPass-me/actions/workflows/contracts.yml)). Two real Passes issued: [One full loop](#one-full-loop-on-me-testnet) |
+| **Depth of ME Network use** | The registry asks ME Hub for the sender's ME ID before every Pass and on every eligibility check, so a Pass belongs to a verified person, not a wallet: [Every ME feature it uses](#every-me-network-feature-it-uses) |
+| **Product value** | Any ME app gets "does this person qualify?" in one call, without collecting documents. The same Pass works for a fund, a pharmacy or a job board: [`docs/INTEGRATION.md`](docs/INTEGRATION.md), [`sdk/`](sdk/) |
+| **Innovation** | Facts from a real signed PDF (signature, certificate chain, date, wording) are proved on the user's own computer, and only the proof reaches the chain. Tied to ME ID, one document makes one Pass for one person |
+| **User experience** | The [live demo](https://proof-pass-me.vercel.app/me-demo/) needs no wallet to look around, explains in plain words why an address doesn't qualify, and checks the proof file in the browser before the wallet signs |
+
+## Every ME Network feature it uses
+
+| ME feature | What ProofPass does with it | Where |
+|---|---|---|
+| **ME ID** (ME Hub's identity module) | Reads the sender's ME ID live from ME Hub, through the `/metaearth.did.Query/Did` query, before issuing a Pass | [`me_id.rs`](contracts/pass-registry/src/me_id.rs) |
+| **ME ID verification level** | Only issues a Pass to an active ME ID at advanced verification (level 2). A level 1 address was refused on testnet with "KYC level 1, need 2" | [`run-records`](run-records/mechain_400-1.json) (`min_kyc_level: 2`) |
+| **ME ID status** | Re-checks the ME ID on every eligibility check, so a suspended ME ID stops working everywhere straight away | `is_eligible` in [`contract.rs`](contracts/pass-registry/src/contract.rs) |
+| **One ME ID, one Pass** | Passes are stored by ME ID, not by wallet, and a document can only be used once | [`state.rs`](contracts/pass-registry/src/state.rs) |
+| **ME Hub smart contracts** (CosmWasm) | Both contracts are built for ME Hub's runtime and checked with its own tooling before deploying | [`scripts/build.sh`](scripts/build.sh) |
+| **ME Hub testnet** (`mechain_400-1`) | Deploys, Passes and lookups all run there, with explorer links for each | [`docs/EVIDENCE.md`](docs/EVIDENCE.md) |
+
+## How it works
+
+```mermaid
+graph TD
+  Doc["Signed PDF<br/>stays on your computer"] --> Prover["Prover<br/>makes a small proof"]
+  Prover --> Proof["Proof file<br/>reveals nothing in the document"]
+  Proof --> Wallet["Your wallet<br/>Keplr or Leap"]
+  Wallet --> Registry["Pass registry<br/>on ME Hub"]
+  MEID["Your ME ID<br/>on ME Hub"] --> Registry
+  Registry --> Pass["Pass<br/>tied to your ME ID"]
+  App["Any ME app<br/>e.g. the demo fund"] -->|"is this ME ID eligible?"| Registry
+  Registry -->|"yes or no, and why"| App
+```
+
+1. You make a proof from your signed document on your own computer. The document never leaves it.
+2. You send only the proof, from your wallet. The registry checks it was made for your address, asks ME Hub for your ME ID, and checks the proof.
+3. If everything holds, it records a Pass against your ME ID.
+4. Any app asks one question and gets yes or no, with a plain reason when it's no.
+
+## One full loop on ME testnet
+
+Everything here happened on `mechain_400-1`, and each step can be opened in the explorer.
+
+| Step | What happened | Transaction |
+|---|---|---|
+| 1. Deploy | Pass registry and demo fund uploaded and set up, with two kinds of Pass switched on | 8 transactions in [`run-records`](run-records/mechain_400-1.json) |
+| 2. ME ID | The test address had real-person verification only, and the registry refused it ("KYC level 1, need 2"). After advanced verification on ME's testnet, the same address showed as verified | ME ID `2612209426325` |
+| 3. Proofs | Four proofs made for that address from signed PDFs, each 9 to 13 minutes on a rented 32-core machine | Program key `0x00ab001b…2a66` |
+| 4. Pharmacist Pass | Issued from the live site, signed with Keplr | [`78BB0CEA…2556F9C7`](https://www.explorer-testnet.me/tx/78BB0CEAF46AA68BE9EE55684D49CFCE8277FE9ECC38C8ED62546CE92556F9C7) |
+| 5. Accredited investor Pass | Issued the same way. This is the Pass the demo fund asks for, so the fund opened to this ME ID | [`EDEC213B…C29E22A`](https://www.explorer-testnet.me/tx/EDEC213B9B133FF1A927C9D70E92FACBAEA5DBA7442109F9171ED1A28C29E22A) |
 
 ## What works today, and what doesn't
 
