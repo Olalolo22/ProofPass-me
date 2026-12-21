@@ -108,4 +108,4 @@ The proof needs about 40 GB of memory or more, so most laptops can't make one ye
 
 ## Team
 
-Team ProofPass: Jay (captain) and Muhammed Suleiman.
+Team Frag: Victory Jason Etumonu (Jay, team captain) and Muhammed Suleiman.
